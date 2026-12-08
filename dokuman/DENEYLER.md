@@ -6,15 +6,33 @@ Komutlar Windows PowerShell ve Docker Compose için hazırlanmıştır. Her akı
 
 ```powershell
 docker compose exec -T araclar python araclar/uretici.py --grup B231210038 --sablon satis --toplu 3000000 --gun 14
-docker compose exec -T spark spark-submit is/toplu_satis.py --deney rapor --kiyasla --ui-bekle 120
+docker compose exec -T spark spark-submit --driver-memory 2g is/toplu_satis.py --deney rapor --kiyasla --ui-bekle 120
 docker compose exec -T araclar python analiz/grafikler.py
-docker compose exec -T spark spark-submit is/delta_kesinti.py --deney atomik-1
+docker compose exec -T spark spark-submit --driver-memory 2g is/delta_kesinti.py --deney kesinti-3m
 ```
 
 - Spark UI açıkken [localhost:4040](http://localhost:4040) üzerinden Stages ve görev süresi dağılımını kaydedin. `explain-parquet.txt` içindeki `ReadSchema`, `PushedFilters` ve `PartitionFilters` satırlarını, Z5 planındaki her `Exchange` düğümünü raporda açıklayın.
 - `--kiyasla` aynı temiz olayları aynı tarih düzeniyle JSON ve üç Parquet kodekinde yazar. Her tekrarda yeni bir sorgu planı kurulur ve sonuçlar eşit olmak zorundadır. İki toplu sorgunun broadcast ve sort-merge planları ayrı kaydedilir. Karşılaştırma çalışma zamanı ve dosya sistemi önbelleğinden etkilenebilir. Üç milyonluk koşuda Gzip, üç Parquet seçeneği içinde en küçük çıktıyı verdi. Okuma süresi Zstd ile yakın olduğundan Gzip varsayılan olarak seçildi. Diğer kodekler `--kodek` ile açıkça seçilebilir.
 - Tarih bölümlemesi Türkiye saatinden türetilir. Spark yerelde tarih başına az dosya üretir. Gün başına gerçek dosya boyutuyla karar verin ve küçük dosya düzenini ayrı ölçmek gerekirse aynı veriyi birden fazla parçaya yeniden yazıp aynı sorguyla kıyaslayın.
 - Atomiklik deneyi yalıtılmış S3 yollarında önce taban kopyasını oluşturur. Sonra Spark bir yazma görevini kontrollü hatayla keser. Son okunur Delta sürümü, satır sayısı ve toplamlar korunmalı. Çıplak Parquet’in verdiği sonucu logdaki gerçek davranışla raporlayın. Rapor için iki normal sürümün okunmasına ait `delta-gecmis.txt` dosyasını da ekleyin.
+
+3 milyon olayda Spark sürücüsü varsayılan 1 GB bellekle `OutOfMemoryError` verir; bu yüzden toplu komutlarda `--driver-memory 2g` kullanılır.
+
+### Sürücüyü yazma sırasında öldürme (Z4, Z7)
+
+Kontrollü görev arızasından (`delta_kesinti.py`) ayrı olarak, sürücü süreci yazmanın ortasında `kill -9` ile öldürülür. Kesme anı sabit bir bekleme süresine değil, S3'te ilk yeni veri dosyasının görünmesine bağlıdır; sabit 4 saniyelik ilk denemede Spark henüz dosya yazmaya başlamamıştı.
+
+```bash
+docker compose exec -T spark spark-submit --driver-memory 2g is/kesme_deneyi.py hazirla --deney kesme-3m
+# her biçim için: yazmayı arka planda başlat, ilk veri dosyası görününce sürücüyü öldür
+docker compose exec -T spark spark-submit --driver-memory 2g is/kesme_deneyi.py yaz --deney kesme-3m --bicim delta &
+docker compose exec -T araclar python araclar/kesme_bekle.py --onek satis-kesme/kesme-3m/delta/
+docker compose exec -T spark sh -c 'pkill -9 -f "[k]esme_deneyi.py yaz"'
+# aynısını --bicim parquet ve --onek satis-kesme/kesme-3m/parquet/ ile tekrarlayın, sonra:
+docker compose exec -T spark spark-submit --driver-memory 2g is/kesme_deneyi.py oku --deney kesme-3m
+```
+
+Sonuç `kanit/kirilma-deneyi-yazma-kesme.txt` ve `kanit/atomik-3m/` altındadır.
 
 ## Akış, watermark ve bölümleme
 
@@ -63,3 +81,43 @@ docker compose exec -T spark spark-submit is/olcum_akis.py --deney yeniden --dog
 ```
 
 Her deneyden sonra `kanit/olcumler.csv` dosyasındaki deney ve koşul adını, Spark UI ve fiziksel plan kanıtlarını rapordaki iddiayla eşleştirin. Akış hizmeti sağlıklıyken çalışan panonun ekran görüntüsünü ve mümkünse kısa demo kaydını alın. Son teslim için grup üyelerinden biri temiz bir proje kopyasında tüm ana komutları yürütür. Yerel veriyi durdurarak korumak için `docker compose --profile servis stop` kullanılır.
+
+## Teslim raporundaki ek akış deneyleri
+
+Bu koşuların ölçümleri `kanit/akis-docker/` altına yazılır. `olcum_akis.py`'yi `--kanit` ile başka bir klasöre yönlendirirken ilerleme günlüğünü `--ilerleme` ile açıkça verin; yoksa araç günlüğü `<kanit>/ciktilar/` altında arar, watermark ve gecikme sayıları boş kalır.
+
+**Watermark stres koşusu.** Aynı üretici ayarlarıyla iki konu: `wm12` (varsayılan 12 dk) ve `wm130` (`--watermark-dakika 130`).
+
+```bash
+docker compose exec -T araclar python araclar/kafka_deney.py konu --deney wm130
+docker compose exec spark spark-submit is/akis_satis.py --deney wm130 --watermark-dakika 130
+docker compose exec -T araclar python araclar/uretici.py --grup B231210038 --sablon satis --konu satislar-wm130     --satis-anahtari magaza-urun --hiz 50 --sure 120 --gec-orani 0.30 --gec-en-fazla-dk 120 > kanit/ciktilar/uretici-wm130.txt
+docker compose exec -T spark spark-submit is/olcum_akis.py --deney wm130 --uretim kanit/ciktilar/uretici-wm130.txt     --kanit kanit/akis-docker --ilerleme kanit/ciktilar/akis-wm130.jsonl
+```
+
+Kayıp, Spark'ın `numRowsDroppedByWatermark` sayacından değil, ciro sorgusunun okuduğu olay ile MongoDB'de sayılan olayın farkından hesaplanır (`watermark_nedeniyle_sayilmayan_olay`). Sayaç kısmi toplamadan sonraki satırları sayar ve kaybı eksik gösterir (wm12: 175 satır, gerçek kayıp 841 olay). `ozet-*.json` içindeki `saatlik_pencereler` listesi kaybın hangi pencerede olduğunu gösterir.
+
+**Tepe yük.** Önce Kafka'nın tek bölüm kapasitesi `kafka-producer-perf-test.sh` (`acks=all` ve `acks=1`, 154 baytlık kayıt, 3 tekrar) ve `kafka-consumer-perf-test.sh` ile ölçülür. Sonra 8 bölümlü `tepe` konusuna 30 s boyunca 7.200 olay/s yazılır ve Spark birikmiş yükü varsayılan `--max-ofset 100000` ile tüketir.
+
+```bash
+docker compose exec -T araclar python araclar/kafka_deney.py konu --deney tepe
+docker compose exec -T araclar python araclar/uretici.py --grup B231210038 --sablon satis --konu satislar-tepe     --satis-anahtari magaza-urun --hiz 7200 --sure 30 > kanit/ciktilar/uretici-tepe.txt
+docker compose exec -T spark spark-submit is/akis_satis.py --deney tepe
+docker compose exec -T spark spark-submit is/olcum_akis.py --deney tepe --uretim kanit/ciktilar/uretici-tepe.txt     --kanit kanit/akis-docker --ilerleme kanit/ciktilar/akis-tepe.jsonl
+```
+
+**Çökme ve yeniden başlatma.** Git Bash, Linux ya da macOS'ta tek betik: konu kurulur, Spark başlatılır, üretici 150 s boyunca 50 olay/s yazar, veri içeren 4 stok yığınından sonra Spark sürücüsü `kill -9` ile öldürülür, 20 s sonra aynı checkpoint'ten yeniden başlatılır.
+
+```bash
+./araclar/cokme_deneyi.sh cokme
+# üretici bitip Spark birikimi tükettikten sonra Spark'ı Ctrl+C ile durdurun
+docker compose exec -T spark spark-submit is/olcum_akis.py --deney cokme --uretim kanit/ciktilar/uretici-cokme.txt     --kanit kanit/akis-docker --ilerleme kanit/ciktilar/akis-cokme.jsonl --dogrula
+```
+
+`--dogrula` ciro pencerelerini ve ürün stoklarını Delta'daki tekil olaylardan sıfırdan hesaplayıp MongoDB ile karşılaştırır; eşleşmezse hata verir.
+
+**Rapor grafikleri.** `kanit/grafikler/` altındaki dört grafik ölçüm dosyalarından üretilir:
+
+```bash
+docker compose exec -T araclar python analiz/rapor_grafikleri.py
+```

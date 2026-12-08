@@ -9,7 +9,7 @@ Grup kodu B231210038. Şube 1. Şablon 2. Teslim 11 Aralık 2026 saat 23.59. Ü�
 | Kapak | Bölüm 5 | Grup kartı, açık GitHub bağlantısı, teslim commit’i, üyeler |
 | Özet | Bölüm 6 | İki akış ve iki toplu soru, sonuçlar tamamlanınca üç ölçülmüş bulgu |
 | Mimari | Z0 | README omurgası, ürün sürümleri, aşağıdaki garanti tablosu |
-| Ölçek | Z1 | 900 olay/s ortalama, 7.200 olay/s tepe, 365 gün. Bellek içi örnekte yaklaşık 4,35 TB/yıl ham JSON. 10× ve 100× için yaklaşık 43,5 ve 435 TB/yıl. Rapor ölçümünde gerçek JSONL boyutunu ve sıkıştırma oranını kullanın. |
+| Ölçek | Z1 | 900 olay/s ortalama, 7.200 olay/s tepe, 365 gün. 3 milyon ham satırda ölçülen 154,24 bayt/olay ile 4,38 TB/yıl ham JSON, gzip Parquet oranı 0,0899 ile 0,39 TB/yıl. 10× ve 100× için 43,8 ve 437,8 TB/yıl JSON. |
 | Depolama | Z2, Z4, Z7 | JSON–Parquet, kodek karşılaştırması, S3 dosya sayısı ve sıralı tarihler, Delta geçmişi, kesinti deneyi |
 | Bölümleme | Z3 | Ürün, mağaza ve bileşik anahtar için ölçülen sıcak bölüm payı, tekrarların etkisi ve üretim tutarlılığı |
 | Toplu hat | Z5 | Fiziksel planlar, Spark UI, iki join stratejisinin üçer koşusu, iki sorgu |
@@ -17,7 +17,7 @@ Grup kodu B231210038. Şube 1. Şablon 2. Teslim 11 Aralık 2026 saat 23.59. Ü�
 | Servis ve pano | Z6, Z9 | Kritik stok sorgusu ve mağaza/saat sorgusu, MongoDB indeksleri, her sorgunun 200 tekrar p99 ölçümü, pano görüntüsü |
 | Veri kalitesi | Z10 | Eksik alan, boş değer, geçersiz veri ve tekrar sayaçları, iki grafik, KVKK değerlendirmesi |
 | Kırılma | Z11 | Aşağıdaki üç aday, en az bir gerçek kesinti, belirtiler ve toparlanma zamanı |
-| YZ kullanım beyanı | Z12 | Codex ile planlama, Spark/Python/pano kodu ve ilk doküman taslakları. Grup, doğrulanan değişiklikleri ve kullanım kapsamını belirtir. |
+| YZ kullanım beyanı | Z12 | Codex ile planlama, Spark/Python/pano kodu ve ilk doküman taslakları. Claude Code ile teslim öncesi deneyler, ölçüm aracı düzeltmeleri, rapor grafikleri ve rapor/sunum metni. Grup, doğrulanan değişiklikleri ve kullanım kapsamını `dokuman/uyeler.json` içinde onaylar. |
 | Katkı beyanı | Bölüm 6 | Üç üyenin gerçekleştirdiği iş, doğrulama ve imza/onay |
 | Ekler | Bölüm 6–7 | Ortam doğrulaması, veri sözlüğü, uzun planlar ve ham deney çıktıları |
 
@@ -61,11 +61,11 @@ Kit sentetik mağaza, ürün ve sipariş kimliği üretir. Doğrudan kişisel al
 1. **0–2 dk:** Doldurulmuş mimari ve veri akışı.
 2. **2–5 dk:** Bileşik Kafka anahtarı ve watermark/çıktı kararı. Ölçümleri sunun.
 3. **5–7 dk:** Pano, bir stok düşüşü, tekrar kaydının etkisiz kalması ve saatlik ciro.
-4. **7–9 dk:** Kafka kesintisi, gözlenen belirti ve toparlanma.
-5. **9–10 dk:** Toplu grafiklerden bir bulgu.
+4. **7–9 dk:** Akış işinin `kill -9` ile çökertilmesi, Kafka kesintisi ve yarıda kesilen Delta/Parquet yazması.
+5. **9–10 dk:** Bulgu: Spark'ın watermark sayacı kaybı 5 kat az gösteriyor (175'e karşı 841 olay).
 6. **10–12 dk:** Sorular.
 
-`BSM461_Proje_1_B231210038.pdf` ve `BSM461_Proje_1_B231210038_sunum.pdf` dosyalarını kanıtlar ve üye bilgileriyle tamamlayın. Katkı beyanı ve YZ beyanı rapora eklenir.
+`BSM461_Proje_1_B231210038.pdf` ve `BSM461_Proje_1_B231210038_sunum.pdf` dosyaları `python dokuman/pdf_olustur.py` ile `dokuman/rapor/` kaynaklarından ve `dokuman/uyeler.json` bilgilerinden üretilir. Katkı beyanı ve YZ beyanı rapora eklenir.
 
 ## Docker koşusunun doğruladığı sonuçlar
 

@@ -71,11 +71,16 @@ flowchart LR
 
 Tam deney günlüğü [DENEYLER.md](dokuman/DENEYLER.md) dosyasındadır. Z0–Z12 eşleştirmesi, rapor ve sunum akışı [PLAN.md](dokuman/PLAN.md) dosyasındadır. Kitin özgün README’si [BASLANGIC_KITI.md](dokuman/BASLANGIC_KITI.md) olarak saklanır. Compose değişiklikleri Spark imajına PyMongo ekler, profil altında Python panosunu çalıştırır ve yayınlanan portları yerel makineyle sınırlar.
 
-Docker üzerinde Kafka, SeaweedFS, Spark, Delta ve MongoDB doğrulandı. İlk 30.000 grup olayından 29.874 geçerli ve tekil kayıt toplu sorgulara girdi. Canlı demodaki dört Kafka kaydının üçü tekil olay olarak ciroya yansıdı. [Ortam doğrulaması](kanit/ortam.txt), [pano kanıtı](kanit/ilk-docker/pano-demo.png), [ölçüm özeti](kanit/ilk-docker/ozet-demo.json), [rapor taslağı](dokuman/taslak/BSM461_Proje_1_B231210038_rapor_taslak.pdf) ve [sunum taslağı](dokuman/taslak/BSM461_Proje_1_B231210038_sunum_taslak.pdf) depodadır.
+Docker üzerinde Kafka, SeaweedFS, Spark, Delta ve MongoDB doğrulandı. İlk 30.000 grup olayından 29.874 geçerli ve tekil kayıt toplu sorgulara girdi. Canlı demodaki dört Kafka kaydının üçü tekil olay olarak ciroya yansıdı. [Ortam doğrulaması](kanit/ortam.txt), [pano kanıtı](kanit/ilk-docker/pano-demo.png) ve [ölçüm özeti](kanit/ilk-docker/ozet-demo.json) depodadır.
 
 19 Kasım–2 Aralık aralığındaki 3 milyon kayıtlık rapor koşusunda 2.988.087 temiz ve tekil olay kaldı. Aynı temiz verinin JSON boyutu 422,27 MB, Gzip Parquet boyutu 37,97 MB ölçüldü. Her iki toplu soruda broadcast join ortalaması sort-merge join ortalamasından daha kısaydı. Deney kapsamı, tekil tekrar ölçümleri ve ekran kanıtı [rapor koşusu klasöründedir](kanit/rapor-docker/).
 
-Toplu hat, Kafka bölümleme, geç veri ve kesinti sonuçları [birleşik ölçüm tablosunda](kanit/olcumler.csv) toplanmıştır. Akış deneylerinde ölçülen yük 50 olay/s idi. Senaryodaki 7.200 olay/s tepe kapasitesi ayrı bir performans deneyidir.
+Toplu hat, Kafka bölümleme, geç veri ve kesinti sonuçları [birleşik ölçüm tablosunda](kanit/olcumler.csv) toplanmıştır. Raporun ana bulguları:
+
+- **Watermark:** Senaryo kartı koşullarında (%5 ve %30 geç veri, en fazla 10 dk) 12 dakikalık watermark hiçbir olayı kaçırmadı. Geç olaylar 120 dakikaya uzayınca kayıp %14,04 oldu (841 / 5.992 olay); 130 dakikalık watermark kaybı sıfırladı. Spark'ın `numRowsDroppedByWatermark` sayacı aynı koşuda yalnız 175 gösterdi, çünkü kısmi toplamadan sonraki satırları sayıyor. [Özetler](kanit/akis-docker/)
+- **Çökme:** Akış işi veri gelirken `kill -9` ile öldürülüp 20 s sonra aynı checkpoint'ten başlatıldı. 7.512 Kafka onayı = 7.512 ham Delta kaydı; 7.490 tekil olayın hepsi ciroda; 469 ürün stoku Delta'dan bağımsız hesapla eşleşti. [Kayıt](kanit/kirilma-deneyi-cokme.txt)
+- **Tepe yük:** Üretici 30 s boyunca 7.198,8 olay/s yazdı. Spark bu makinede yığın başına en çok 9.712 olay/s işledi; 215.591 tekil olayın hepsi sayıldı. [Özet](kanit/akis-docker/ozet-tepe.json)
+- **Atomik yazma:** 2.988.087 satırlık tabloya yazarken sürücü öldürüldüğünde Delta sürüm 0'da kaldı; çıplak Parquet klasörü okunamaz oldu. [Kayıt](kanit/kirilma-deneyi-yazma-kesme.txt)
 
 | Çıktı | Konum |
 | --- | --- |
@@ -83,5 +88,24 @@ Toplu hat, Kafka bölümleme, geç veri ve kesinti sonuçları [birleşik ölç�
 | Sorgu planları ve Spark UI | `kanit/explain-*.txt`, `kanit/spark-ui-*.png` |
 | Deneyler ve ölçümler | `kanit/olcumler.csv`, `kanit/ozet-*.json`, `kanit/kirilma-deneyi-*.txt` |
 | Büyük geçici akış günlükleri | `kanit/ciktilar/` |
+| Akış deneylerinin özetleri | `kanit/akis-docker/ozet-*.json` |
+| 3 milyon satırlık atomik yazma deneyleri | `kanit/atomik-3m/`, `kanit/kirilma-deneyi-yazma-*.txt` |
+| Rapor grafikleri ve pano görüntüsü | `kanit/grafikler/`, `kanit/pano/` |
+
+## Kit üzerindeki değişiklikler
+
+- `araclar/uretici.py`: satış şablonuna `--satis-anahtari {urun,magaza,magaza-urun}` seçeneği eklendi. Kitin varsayılanı `urun` olarak kalır; deneylerde `magaza-urun` (anahtar `magaza_id:urun_id`) kullanılır.
+- `docker-compose.yml`: Spark imajına PyMongo eklendi, Python panosu `servis` profilinde çalışır, yayınlanan portlar `127.0.0.1` ile sınırlandı.
+- 3 milyon olaylık toplu koşularda sürücü belleği 1 GB'ta `OutOfMemoryError` verir. Bu koşularda `spark-submit --driver-memory 2g` kullanın; genel `spark-defaults.conf` değiştirilmedi.
+
+## Rapor ve sunum
+
+Rapor ve sunumun kaynağı `dokuman/rapor/rapor.html` ve `dokuman/rapor/sunum.html` dosyalarıdır. Üye adları, numaraları, katkıları ve onayları `dokuman/uyeler.json` dosyasına yazılır. PDF'ler Edge ya da Chrome ile üretilir; kapaktaki commit kimliği `teslim` etiketinden okunur:
+
+```powershell
+python dokuman/pdf_olustur.py
+```
+
+Çıktılar `dokuman/teslim/BSM461_Proje_1_B231210038.pdf` ve `dokuman/teslim/BSM461_Proje_1_B231210038_sunum.pdf` olarak yazılır. `pdftotext` (Poppler) kuruluysa betik raporun Eklerden önce en fazla 25 sayfa olduğunu da denetler.
 
 Son teslim **11 Aralık 2026, 23.59**. Rapor ve sunum SABIS’e, kod ve kanıtlar açık GitHub deposuna teslim edilir. Rapor kapağına üç üyenin bilgileri, senaryo kartı, depo bağlantısı ve son `teslim` commit kimliği eklenir. `teslim` etiketini temiz kurulum ve gerçek deney kanıtları doğrulandıktan sonra oluşturun.

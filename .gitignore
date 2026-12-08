@@ -40,3 +40,7 @@ temp/
 Proje-Odevi*.pdf
 dokuman/taslak/
 dokuman/taslak_pdf.py
+
+# Üretilen teslim PDF'leri (python dokuman/pdf_olustur.py)
+dokuman/teslim/
+dokuman/rapor/.*-dolu.html

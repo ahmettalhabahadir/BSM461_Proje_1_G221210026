@@ -1,0 +1,37 @@
+{
+  "_aciklama": "Kapak, katkı beyanı ve YZ beyanı bu dosyadan doldurulur. Boş bırakılan alan PDF'te kırmızı 'DOLDURUN' olarak görünür. Doldurduktan sonra: python dokuman/pdf_olustur.py",
+  "sube": "1. öğretim, A grubu",
+  "depo": "https://github.com/ahmettalhabahadir/BSM461_Proje_1_B231210038",
+  "uyeler": [
+    {
+      "ad": "",
+      "numara": "",
+      "sorumluluk": "Akış hattı: Kafka konusu ve anahtar seçimi, Spark Structured Streaming işi (stok ve saatlik ciro), MongoDB modeli, pano; watermark, çökme ve Kafka kesintisi deneyleri.",
+      "onay": ""
+    },
+    {
+      "ad": "",
+      "numara": "",
+      "sorumluluk": "Toplu hat: temizleme ve karantina, Parquet/Delta yazımı, biçim ve join karşılaştırmaları, explain() ve Spark UI incelemesi, atomik yazma deneyleri, toplu soru grafikleri.",
+      "onay": ""
+    },
+    {
+      "ad": "",
+      "numara": "",
+      "sorumluluk": "Ölçek hesabı ve ölçüm araçları (olcumler.csv), bölüm dağılımı ölçümü, veri kalitesi ve KVKK notu, rapor ve sunumun yazımı, kanıt klasörünün düzeni.",
+      "onay": ""
+    }
+  ],
+  "yz_beyani": [
+    {
+      "arac": "OpenAI Codex",
+      "adim": "Planlama (PLAN.md), Spark/Python iş kodunun ve pano kodunun ilk sürümleri, ilk rapor ve sunum taslakları",
+      "kapsam": "Kod iskeletinin büyük kısmı önerildi; grup her dosyayı okuyup çalıştırdı, testlerle (tests/) doğruladı ve hatalı önerileri düzeltti."
+    },
+    {
+      "arac": "Claude Code (Anthropic)",
+      "adim": "Teslim öncesi deneyler: 3 milyon olaylık koşu, watermark stres koşuları, tepe yük, çökme–yeniden başlatma, yazma kesme deneyleri; olcum_akis.py kayıp hesabı ve stok denetimi düzeltmesi; rapor grafikleri; rapor ve sunum metni",
+      "kapsam": "Deney betikleri ve ölçüm aracı düzeltmeleri önerildi ve çalıştırıldı; Spark'ın watermark sayacının olay kaybını eksik gösterdiği tutarsızlık bu sırada bulundu. Rapor metni taslak olarak yazıldı; her sayı kanit/ dosyalarıyla grup tarafından karşılaştırıldı."
+    }
+  ]
+}
