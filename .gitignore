@@ -14,6 +14,7 @@ Thumbs.db
 .vscode/
 *.log
 *.tmp
+spark-events/
 
 # Veri gölü ve akış checkpoint çıktıları
 data/
@@ -33,3 +34,9 @@ tmp/
 temp/
 
 # kanit/ dizinindeki küçük deney kanıtları, CSV ve PNG dosyalarını saklayın.
+# kanit/ciktilar/ küçük olduğu için depoda tutulur.
+
+# Ders belgeleri depoya girmez
+Proje-Odevi*.pdf
+dokuman/taslak/
+dokuman/taslak_pdf.py

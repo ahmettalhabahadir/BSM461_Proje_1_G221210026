@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satış ve stok takibi</title>
+  <link rel="stylesheet" href="/pano.css">
+  <script src="/pano.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Satış ve stok takibi</h1>
+        <p id="durum" aria-live="polite">Panoya bağlanılıyor</p>
+      </div>
+      <form id="filtre">
+        <label>Çalıştırma kimliği <input id="deney" pattern="[a-z0-9][a-z0-9-]{0,39}" required value="demo"></label>
+        <label>Mağaza <select id="magaza"><option value="">Tüm mağazalar</option></select></label>
+        <button type="submit">Göster</button>
+      </form>
+    </header>
+    <div class="paneller">
+      <section aria-labelledby="stok-baslik">
+        <h2 id="stok-baslik">Kritik stok</h2>
+        <p class="aciklama">Zincir genelinde eşiğin altındaki ürünler</p>
+        <div class="tablo">
+          <table><thead><tr><th>Ürün</th><th>Stok</th><th>Eşik</th></tr></thead><tbody id="stok"></tbody></table>
+        </div>
+      </section>
+      <section aria-labelledby="ciro-baslik">
+        <h2 id="ciro-baslik">Saatlik net ciro</h2>
+        <p class="aciklama">Satış tutarı eksi iade tutarı, Türkiye saati</p>
+        <div class="tablo">
+          <table><thead><tr><th>Saat</th><th>Mağaza</th><th>Net ciro</th></tr></thead><tbody id="ciro"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
