@@ -1,0 +1,45 @@
+{
+  "ham_olay": 2504,
+  "gecersiz_olay": 4,
+  "gecerli_kimlik_tekrari": 4,
+  "gecerli_tekil_olay": 2496,
+  "ciroda_sayilan_olay": 2496,
+  "su_an_ciroda_eksik_yuzde": 0.0,
+  "spark_watermark_atilan": 0,
+  "spark_watermark_kayip_yuzde": 0.0,
+  "ilerleme_okunamayan_satir": 1,
+  "tamponda_veya_aciklanamayan": 0,
+  "en_dolu_bolum_bolu_ortalama": 1.1214,
+  "stok_guncelleme_gecikme_ust_ms": 35652,
+  "stok_sorgusu_p99_ms": 0.4552,
+  "magaza_ciro_sorgusu_p99_ms": 0.3781,
+  "uretici_onaylanan": 2504,
+  "uretici_onaylanip_okunmayan": 0,
+  "uretici_hiz_olay_s": 49.981,
+  "kusur_nedenleri": {
+    "bos_deger": 1,
+    "eksik_alan": 3
+  },
+  "kafka_bolum_sayilari": [
+    280,
+    324,
+    274,
+    312,
+    350,
+    304,
+    351,
+    309
+  ],
+  "uretici": {
+    "konu": "satislar-kesinti1",
+    "uretilen": 2500,
+    "uretilen_tekrar": 4,
+    "onaylanan": 2504,
+    "basarisiz": 0,
+    "bekleyen": 0,
+    "hedef_hiz": 50,
+    "gec_orani": 0.05,
+    "gec_en_fazla_dk": 10,
+    "uretim_suresi_s": 50.019
+  }
+}

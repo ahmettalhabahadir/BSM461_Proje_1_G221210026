@@ -1,0 +1,27 @@
+{
+  "ham_olay": 4,
+  "gecersiz_olay": 0,
+  "gecerli_kimlik_tekrari": 1,
+  "gecerli_tekil_olay": 3,
+  "ciroda_sayilan_olay": 3,
+  "su_an_ciroda_eksik_yuzde": 0.0,
+  "spark_watermark_atilan": 0,
+  "spark_watermark_kayip_yuzde": 0.0,
+  "tamponda_veya_aciklanamayan": 0,
+  "en_dolu_bolum_bolu_ortalama": 8.0,
+  "stok_guncelleme_gecikme_ust_ms": 11746,
+  "stok_sorgusu_p99_ms": 0.7486,
+  "magaza_ciro_sorgusu_p99_ms": 0.6611,
+  "kusur_nedenleri": {},
+  "kafka_bolum_sayilari": [
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "uretici": {}
+}

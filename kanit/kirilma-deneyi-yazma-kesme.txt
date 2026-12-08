@@ -1,0 +1,14 @@
+Kesme deneyi · kaynak 2.988.087 satırlık Delta tablosu · taban: delta ve parquet kopyası (adet toplamı 28117617) · yaz: adet × 2 ile overwrite, 48 bölüm
+delta: taban 14 dosya; yeni 16 veri dosyası göründü: satis-kesme/kesme-3m/delta/part-00000-bfce3efa-08a8-41ac-9a8e-0a8f36fe4441-c000.snappy.parquet
+15:25:08 delta: ilk yeni veri dosyası görülünce sürücü (JVM + Python) kill -9 ile öldürüldü
+  delta günlüğü: YAZMA BAŞLIYOR delta
+parquet: taban 14 dosya; yeni 16 veri dosyası göründü: satis-kesme/kesme-3m/parquet/_temporary/0/_temporary/attempt_202612081525287998733572780534139_0011_m_000000_123/part-00000-a8124410-dcda-44dc-b87c-a4418cf5f7f7-c000.snappy.parquet
+15:25:30 parquet: ilk yeni veri dosyası görülünce sürücü (JVM + Python) kill -9 ile öldürüldü
+  parquet günlüğü: YAZMA BAŞLIYOR parquet
+delta: 2988087 satır, adet toplamı 28117617
+parquet: okuma hatası: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
++-------+---------+
+|version|operation|
++-------+---------+
+|      0|    WRITE|
++-------+---------+

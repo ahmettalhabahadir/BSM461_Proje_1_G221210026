@@ -1,0 +1,59 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [magaza_id#4133, adet#4135, tur#4137, tarih#4138]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/satis-bicim-deneyi/rapor-docker/snappy]
+PartitionFilters: [isnotnull(tarih#4138), (tarih#4138 >= 2026-11-19), (tarih#4138 <= 2026-12-02)]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis)]
+ReadSchema: struct<magaza_id:int,adet:int,tur:string>
+
+(2) Filter
+Input [4]: [magaza_id#4133, adet#4135, tur#4137, tarih#4138]
+Condition : (isnotnull(tur#4137) AND (tur#4137 = satis))
+
+(3) Project
+Output [2]: [magaza_id#4133, adet#4135]
+Input [4]: [magaza_id#4133, adet#4135, tur#4137, tarih#4138]
+
+(4) HashAggregate
+Input [2]: [magaza_id#4133, adet#4135]
+Keys [1]: [magaza_id#4133]
+Functions [1]: [partial_sum(adet#4135)]
+Aggregate Attributes [1]: [sum#4160L]
+Results [2]: [magaza_id#4133, sum#4161L]
+
+(5) Exchange
+Input [2]: [magaza_id#4133, sum#4161L]
+Arguments: hashpartitioning(magaza_id#4133, 8), ENSURE_REQUIREMENTS, [plan_id=1702]
+
+(6) HashAggregate
+Input [2]: [magaza_id#4133, sum#4161L]
+Keys [1]: [magaza_id#4133]
+Functions [1]: [sum(adet#4135)]
+Aggregate Attributes [1]: [sum(adet#4135)#4156L]
+Results [2]: [magaza_id#4133, sum(adet#4135)#4156L AS satis_adedi#4157L]
+
+(7) Exchange
+Input [2]: [magaza_id#4133, satis_adedi#4157L]
+Arguments: rangepartitioning(magaza_id#4133 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1705]
+
+(8) Sort
+Input [2]: [magaza_id#4133, satis_adedi#4157L]
+Arguments: [magaza_id#4133 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [magaza_id#4133, satis_adedi#4157L]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,2 @@
+14:35:17 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+Spark UI 75 saniye açık kalacak: http://9544a8f20396:4041

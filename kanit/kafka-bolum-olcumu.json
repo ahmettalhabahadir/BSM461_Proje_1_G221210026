@@ -1,0 +1,49 @@
+{
+  "grup": "B231210038",
+  "olay_adedi": 10000,
+  "bolum": 8,
+  "dagilim": {
+    "urun": {
+      "konu": "satislar-z3-docker-urun",
+      "bolum_basina_onaylanan": [
+        1065,
+        656,
+        817,
+        1401,
+        881,
+        1709,
+        960,
+        2511
+      ],
+      "en_dolu_bolum_bolu_ortalama": 2.0088
+    },
+    "magaza": {
+      "konu": "satislar-z3-docker-magaza",
+      "bolum_basina_onaylanan": [
+        1779,
+        377,
+        1776,
+        1795,
+        1476,
+        1379,
+        736,
+        682
+      ],
+      "en_dolu_bolum_bolu_ortalama": 1.436
+    },
+    "magaza-urun": {
+      "konu": "satislar-z3-docker-magaza-urun",
+      "bolum_basina_onaylanan": [
+        1082,
+        1343,
+        1153,
+        1356,
+        1201,
+        1332,
+        1268,
+        1265
+      ],
+      "en_dolu_bolum_bolu_ortalama": 1.0848
+    }
+  }
+}

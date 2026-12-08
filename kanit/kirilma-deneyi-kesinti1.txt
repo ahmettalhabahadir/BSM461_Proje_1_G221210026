@@ -1,0 +1,27 @@
+2026-12-03T17:48:12.2804485+03:00 Kesinti öncesi bölüm ofsetleri
+satislar-kesinti1:0:77
+satislar-kesinti1:1:91
+satislar-kesinti1:2:70
+satislar-kesinti1:3:87
+satislar-kesinti1:4:105
+satislar-kesinti1:5:83
+satislar-kesinti1:6:95
+satislar-kesinti1:7:93
+2026-12-03T17:48:14.1249589+03:00 Kafka durduruluyor
+2026-12-03T17:48:25.9212774+03:00 Kafka başlatılıyor
+2026-12-03T17:48:48.9137095+03:00 Kafka durdurma ve servisin hazır oluşu toplamı 34,79 saniye
+2026-12-03T17:48:48.9147091+03:00 Servis hazır olduktan sonraki bölüm ofsetleri
+satislar-kesinti1:0:280
+satislar-kesinti1:1:324
+satislar-kesinti1:2:274
+satislar-kesinti1:3:312
+satislar-kesinti1:4:350
+satislar-kesinti1:5:304
+satislar-kesinti1:6:351
+satislar-kesinti1:7:309
+2026-12-03T17:48:50.9792324+03:00 Üretici teslim özeti ve Spark ilerlemesiyle birlikte değerlendirilecek.
+
+Üretici onayı ile ham Delta karşılaştırması
+2504 Kafka onayı, 2504 ham Delta kaydı, 2496 tekil ciro kaydı.
+Kesinti sırasında bağlantı reddedildi ve üretici yeniden bağlandı. Teslim özeti başarısız kayıt göstermedi.
+1 okunamayan ilerleme satırı ayrı sayıldı.

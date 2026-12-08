@@ -1,0 +1,10 @@
+deney,olcut,deger,birim,kosul,tekrar
+Z10,bos_deger,2961,olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,2993919,olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,3120,olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,5832,olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,3000000,olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,462716148,bayt,"spark-ui, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,154.2387,bayt/olay,"spark-ui, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,14,dosya,"spark-ui, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,2709065.43,bayt,"spark-ui, kaynak=s3a://ham/satis/",1

@@ -1,0 +1,50 @@
+deney,olcut,deger,birim,kosul,tekrar
+Z10,bos_deger,2961,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,2993919,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,3120,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,5832,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,3000000,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,462716148,bayt,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,154.2387,bayt/olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,14,dosya,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,3723217.71,bayt,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z2,dosya_adedi,14,dosya,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,422270746,bayt,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,1.8793,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.0279,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.0352,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.6475,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,52125048,bayt,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.4875,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.0238,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.0225,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.1779,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,38916223,bayt,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.2654,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.0251,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.022,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.1042,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,37968583,bayt,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.2967,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.0253,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.0272,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.1164,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z5,sorgu_suresi,0.7764,s,"rapor-docker, soru 1, MERGE, 2988087 olay",1
+Z5,sorgu_suresi,0.321,s,"rapor-docker, soru 1, MERGE, 2988087 olay",2
+Z5,sorgu_suresi,0.3209,s,"rapor-docker, soru 1, MERGE, 2988087 olay",3
+Z5,ortalama_sure,0.4728,s,"rapor-docker, soru 1, MERGE, 2988087 olay",3
+Z5,sorgu_suresi,0.2961,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",1
+Z5,sorgu_suresi,0.0365,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",2
+Z5,sorgu_suresi,0.0331,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",3
+Z5,ortalama_sure,0.1219,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",3
+Z5,sorgu_suresi,0.9466,s,"rapor-docker, soru 2, MERGE, 2988087 olay",1
+Z5,sorgu_suresi,0.0248,s,"rapor-docker, soru 2, MERGE, 2988087 olay",2
+Z5,sorgu_suresi,0.0326,s,"rapor-docker, soru 2, MERGE, 2988087 olay",3
+Z5,ortalama_sure,0.3346,s,"rapor-docker, soru 2, MERGE, 2988087 olay",3
+Z5,sorgu_suresi,0.3543,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",1
+Z5,sorgu_suresi,0.0248,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",2
+Z5,sorgu_suresi,0.0315,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",3
+Z5,ortalama_sure,0.1369,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",3

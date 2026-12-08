@@ -1,0 +1,239 @@
+deney,olcut,deger,birim,kosul,tekrar
+Z10,bos_deger,2961,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,2993919,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,3120,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,5832,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,3000000,olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,462716148,bayt,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,154.2387,bayt/olay,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,14,dosya,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,3723217.71,bayt,"rapor-docker, kaynak=s3a://ham/satis/",1
+Z2,dosya_adedi,14,dosya,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,422270746,bayt,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,1.8451,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,1.7161,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,1.4844,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,1.6819,s,"rapor-docker, json, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,52125048,bayt,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.6123,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.3981,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.4182,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.4762,s,"rapor-docker, snappy, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,38916223,bayt,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.3768,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.3519,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.3467,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.3584,s,"rapor-docker, zstd, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,dosya_adedi,14,dosya,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,dosya_boyutu,37968583,bayt,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.3659,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",1
+Z2,sorgu_suresi,0.3441,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",2
+Z2,sorgu_suresi,0.3327,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z2,ortalama_sure,0.3476,s,"rapor-docker, gzip, temize alınmış aynı kayıtlar, 2026-11-19–2026-12-02",3
+Z5,sorgu_suresi,1.1184,s,"rapor-docker, soru 1, MERGE, 2988087 olay",1
+Z5,sorgu_suresi,0.8775,s,"rapor-docker, soru 1, MERGE, 2988087 olay",2
+Z5,sorgu_suresi,0.7234,s,"rapor-docker, soru 1, MERGE, 2988087 olay",3
+Z5,ortalama_sure,0.9064,s,"rapor-docker, soru 1, MERGE, 2988087 olay",3
+Z5,sorgu_suresi,0.4433,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",1
+Z5,sorgu_suresi,0.4855,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",2
+Z5,sorgu_suresi,0.4496,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",3
+Z5,ortalama_sure,0.4595,s,"rapor-docker, soru 1, BROADCAST, 2988087 olay",3
+Z5,sorgu_suresi,1.3114,s,"rapor-docker, soru 2, MERGE, 2988087 olay",1
+Z5,sorgu_suresi,1.0388,s,"rapor-docker, soru 2, MERGE, 2988087 olay",2
+Z5,sorgu_suresi,1.0702,s,"rapor-docker, soru 2, MERGE, 2988087 olay",3
+Z5,ortalama_sure,1.1401,s,"rapor-docker, soru 2, MERGE, 2988087 olay",3
+Z5,sorgu_suresi,0.4581,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",1
+Z5,sorgu_suresi,0.4996,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",2
+Z5,sorgu_suresi,0.4855,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",3
+Z5,ortalama_sure,0.4811,s,"rapor-docker, soru 2, BROADCAST, 2988087 olay",3
+Z10,bos_deger,21,olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,29947,olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,32,olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,73,olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,30000,olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,4626662,bayt,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,154.2221,bayt/olay,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,3,dosya,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,191768.33,bayt,"ilk-docker, kaynak=s3a://ham/satis/",1
+Z7,gorunur_satir,29874,satır,"ilk-docker, delta, başlangıç 29874 satır, 4 yazma görevi",1
+Z7,gorunur_satir,okunamadi,satır,"ilk-docker, parquet, başlangıç 29874 satır, 4 yazma görevi",1
+Z8,ham_olay,4,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,gecersiz_olay,0,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,gecerli_kimlik_tekrari,1,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,gecerli_tekil_olay,3,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,ciroda_sayilan_olay,3,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,spark_watermark_atilan,0,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,spark_watermark_kayip_yuzde,0.0,%,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,en_dolu_bolum_bolu_ortalama,8.0,oran,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,11746,ms,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",1
+Z6,stok_sorgusu_p99_ms,0.7486,ms,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.6611,ms,"{""deney"": ""demo"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {}}",200
+Z8,ham_olay,3005,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,gecersiz_olay,5,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,gecerli_kimlik_tekrari,5,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,gecerli_tekil_olay,2995,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,ciroda_sayilan_olay,2995,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,spark_watermark_atilan,0,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,spark_watermark_kayip_yuzde,0.0,%,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.1208,oran,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,18283,ms,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z6,stok_sorgusu_p99_ms,0.5216,ms,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.6996,ms,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",200
+Z8,uretici_onaylanan,3005,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,uretici_hiz_olay_s,49.9908,olay/s,"{""deney"": ""gec05"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec05"", ""uretilen"": 3000, ""uretilen_tekrar"": 5, ""onaylanan"": 3005, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.011}}",1
+Z8,ham_olay,3001,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,gecersiz_olay,4,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,gecerli_kimlik_tekrari,1,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,gecerli_tekil_olay,2996,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,ciroda_sayilan_olay,2996,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,spark_watermark_atilan,0,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,spark_watermark_kayip_yuzde,0.0,%,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.101,oran,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,17762,ms,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z6,stok_sorgusu_p99_ms,0.4697,ms,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.3913,ms,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",200
+Z8,uretici_onaylanan,3001,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,uretici_hiz_olay_s,49.9917,olay/s,"{""deney"": ""gec30"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-gec30"", ""uretilen"": 3000, ""uretilen_tekrar"": 1, ""onaylanan"": 3001, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 60.01}}",1
+Z8,ham_olay,2504,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,gecersiz_olay,4,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,gecerli_kimlik_tekrari,4,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,gecerli_tekil_olay,2496,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,ciroda_sayilan_olay,2496,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,spark_watermark_atilan,0,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,spark_watermark_kayip_yuzde,0.0,%,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,ilerleme_okunamayan_satir,1,satır,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.1214,oran,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,35652,ms,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z6,stok_sorgusu_p99_ms,0.4552,ms,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.3781,ms,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",200
+Z8,uretici_onaylanan,2504,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z8,uretici_hiz_olay_s,49.981,olay/s,"{""deney"": ""kesinti1"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-kesinti1"", ""uretilen"": 2500, ""uretilen_tekrar"": 4, ""onaylanan"": 2504, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 50.019}}",1
+Z3,en_dolu_bolum_bolu_ortalama,2.0088,oran,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm",1
+Z3,bolum_sayimi,1065,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 0",1
+Z3,bolum_sayimi,656,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 1",1
+Z3,bolum_sayimi,817,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 2",1
+Z3,bolum_sayimi,1401,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 3",1
+Z3,bolum_sayimi,881,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 4",1
+Z3,bolum_sayimi,1709,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 5",1
+Z3,bolum_sayimi,960,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 6",1
+Z3,bolum_sayimi,2511,olay,"satislar-z3-docker-urun, aynı 10000 kayıt, 8 bölüm, bölüm 7",1
+Z3,en_dolu_bolum_bolu_ortalama,1.436,oran,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm",1
+Z3,bolum_sayimi,1779,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 0",1
+Z3,bolum_sayimi,377,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 1",1
+Z3,bolum_sayimi,1776,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 2",1
+Z3,bolum_sayimi,1795,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 3",1
+Z3,bolum_sayimi,1476,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 4",1
+Z3,bolum_sayimi,1379,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 5",1
+Z3,bolum_sayimi,736,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 6",1
+Z3,bolum_sayimi,682,olay,"satislar-z3-docker-magaza, aynı 10000 kayıt, 8 bölüm, bölüm 7",1
+Z3,en_dolu_bolum_bolu_ortalama,1.0848,oran,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm",1
+Z3,bolum_sayimi,1082,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 0",1
+Z3,bolum_sayimi,1343,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 1",1
+Z3,bolum_sayimi,1153,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 2",1
+Z3,bolum_sayimi,1356,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 3",1
+Z3,bolum_sayimi,1201,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 4",1
+Z3,bolum_sayimi,1332,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 5",1
+Z3,bolum_sayimi,1268,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 6",1
+Z3,bolum_sayimi,1265,olay,"satislar-z3-docker-magaza-urun, aynı 10000 kayıt, 8 bölüm, bölüm 7",1
+Z11,kafka_toparlanma_toplam,34.79,s,"kesinti1, 10 s planlı bekleme dahil; stop komutundan healthy durumuna",1
+Z8,ham_olay,6008,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,gecersiz_olay,8,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,gecerli_kimlik_tekrari,8,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,gecerli_tekil_olay,5992,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,ciroda_sayilan_olay,5151,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,su_an_ciroda_eksik_yuzde,14.0354,%,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,ciro_akisinin_okudugu_olay,5992,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,spark_watermark_atilan_kismi_satir,175,satır,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,watermark_nedeniyle_sayilmayan_olay,841,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,watermark_kayip_yuzde,14.0354,%,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,ilerleme_okunamayan_satir,0,satır,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.0852,oran,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,32358,ms,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z6,stok_sorgusu_p99_ms,0.6756,ms,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.5388,ms,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",200
+Z8,uretici_onaylanan,6008,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,uretici_hiz_olay_s,49.9908,olay/s,"{""deney"": ""wm12"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm12"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.022}}",1
+Z8,ham_olay,6008,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,gecersiz_olay,8,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,gecerli_kimlik_tekrari,8,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,gecerli_tekil_olay,5992,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,ciroda_sayilan_olay,5992,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,ciro_akisinin_okudugu_olay,5992,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,spark_watermark_atilan_kismi_satir,0,satır,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,watermark_nedeniyle_sayilmayan_olay,0,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,watermark_kayip_yuzde,0.0,%,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,ilerleme_okunamayan_satir,0,satır,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.0866,oran,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,35950,ms,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z6,stok_sorgusu_p99_ms,0.7297,ms,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.4527,ms,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",200
+Z8,uretici_onaylanan,6008,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,uretici_hiz_olay_s,49.9925,olay/s,"{""deney"": ""wm130"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-wm130"", ""uretilen"": 6000, ""uretilen_tekrar"": 8, ""onaylanan"": 6008, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 50, ""gec_orani"": 0.3, ""gec_en_fazla_dk"": 120, ""uretim_suresi_s"": 120.018}}",1
+Z8,ham_olay,216437,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,gecersiz_olay,409,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,gecerli_kimlik_tekrari,437,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,gecerli_tekil_olay,215591,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,ciroda_sayilan_olay,215591,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,su_an_ciroda_eksik_yuzde,0.0,%,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,ciro_akisinin_okudugu_olay,215591,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,spark_watermark_atilan_kismi_satir,0,satır,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,watermark_nedeniyle_sayilmayan_olay,0,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,watermark_kayip_yuzde,0.0,%,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,ilerleme_okunamayan_satir,0,satır,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,tamponda_veya_aciklanamayan,0,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,en_dolu_bolum_bolu_ortalama,1.0484,oran,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,stok_guncelleme_gecikme_ust_ms,68579,ms,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z6,stok_sorgusu_p99_ms,0.523,ms,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",200
+Z6,magaza_ciro_sorgusu_p99_ms,0.4512,ms,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",200
+Z8,uretici_onaylanan,216437,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,uretici_onaylanip_okunmayan,0,olay,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,uretici_hiz_olay_s,7198.8002,olay/s,"{""deney"": ""tepe"", ""magaza"": 7, ""bolum"": 8, ""uretim"": {""konu"": ""satislar-tepe"", ""uretilen"": 216000, ""uretilen_tekrar"": 437, ""onaylanan"": 216437, ""basarisiz"": 0, ""bekleyen"": 0, ""hedef_hiz"": 7200, ""gec_orani"": 0.05, ""gec_en_fazla_dk"": 10, ""uretim_suresi_s"": 30.005}}",1
+Z8,kafka_uretici_tek_bolum_hiz,315856.0,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=all, idempotent, tek broker",1
+Z8,kafka_uretici_tek_bolum_hiz,415627.6,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=all, idempotent, tek broker",2
+Z8,kafka_uretici_tek_bolum_hiz,419991.6,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=all, idempotent, tek broker",3
+Z8,kafka_uretici_tek_bolum_ortalama,383825.1,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=all, idempotent, tek broker",3
+Z8,kafka_tuketici_tek_bolum_hiz,681044.3,kayıt/s,"kapasite, kafka-consumer-perf-test, 1 bölüm, 3.000.000 kayıt",1
+Z8,spark_yigin_suresi,17951,ms,"tepe, stok sorgusu yığın 0, 99995 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,spark_yigin_islem_hizi,5570,olay/s,"tepe, stok sorgusu yığın 0, 99995 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,spark_yigin_suresi,10296,ms,"tepe, stok sorgusu yığın 1, 99996 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,spark_yigin_islem_hizi,9712,olay/s,"tepe, stok sorgusu yığın 1, 99996 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,spark_yigin_suresi,11874,ms,"tepe, stok sorgusu yığın 2, 16446 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,spark_yigin_islem_hizi,1385,olay/s,"tepe, stok sorgusu yığın 2, 16446 olay, maxOffsetsPerTrigger=100000, Spark local[*]",1
+Z8,ciro_durum_pencere_sayisi,40,pencere,"wm12, son yığın, 20 mağaza, gec_orani 0.30, en fazla 120 dk geç",1
+Z8,ciro_durum_pencere_sayisi,60,pencere,"wm130, son yığın, 20 mağaza, gec_orani 0.30, en fazla 120 dk geç",1
+Z10,bos_deger,2961,olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,2993919,olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,3120,olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,5832,olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,3000000,olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,462716148,bayt,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,154.2387,bayt/olay,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,14,dosya,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,2709065.43,bayt,"toplu-3m, kaynak=s3a://ham/satis/",1
+Z7,gorunur_satir,2988087,satır,"kesinti-3m, delta, başlangıç 2988087 satır, 4 yazma görevi",1
+Z7,gorunur_satir,okunamadi,satır,"kesinti-3m, parquet, başlangıç 2988087 satır, 4 yazma görevi",1
+Z7,kesme_sonrasi_gorunur_satir,2988087,satır,"kesme-3m, kill -9 ile yarıda kesilen overwrite, taban 2988087 satır, delta",1
+Z7,kesme_sonrasi_yetim_veri_dosyasi,16,dosya,"kesme-3m, kill -9 ile yarıda kesilen overwrite, taban 2988087 satır, delta, commit edilmemiş",1
+Z7,kesme_sonrasi_gorunur_satir,okunamadi,satır,"kesme-3m, kill -9 ile yarıda kesilen overwrite, taban 2988087 satır, parquet, yalnız _temporary kaldı",1
+Z8,kafka_uretici_tek_bolum_hiz,403225.8,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=1, idempotent kapalı, tek broker",1
+Z8,kafka_uretici_tek_bolum_hiz,496771.0,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=1, idempotent kapalı, tek broker",2
+Z8,kafka_uretici_tek_bolum_hiz,492610.8,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=1, idempotent kapalı, tek broker",3
+Z8,kafka_uretici_tek_bolum_ortalama,464202.5,kayıt/s,"kapasite, kafka-producer-perf-test, 1 bölüm, 154 bayt kayıt, acks=1, idempotent kapalı, tek broker",3

@@ -1,0 +1,8 @@
+delta: kesinti öncesi (29874, 274544, 1742908)
+delta: kontrollü görev arızası çıkışta gözlendi
+delta: kesinti sonrası (29874, 274544, 1742908)
+Delta sürümü 0; eski satır sayısı, adet toplamı ve ürün kimliği toplamı korundu.
+parquet: kesinti öncesi (29874, 274544, 1742908)
+parquet: kontrollü görev arızası çıkışta gözlendi
+parquet: kesinti sonrası okuma hatası: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+parquet: kesinti sonrası None

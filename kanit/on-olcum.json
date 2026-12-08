@@ -1,0 +1,67 @@
+{
+  "yontem": "Kit üreticisi, bellek içi UTF-8 JSON örneği ve CRC32 simülasyonu",
+  "grup": "B231210038",
+  "ornek_olay": 10000,
+  "ortalama_bayt": 153.2474,
+  "kusur_sayilari": {
+    "tekrar": 19,
+    "eksik_alan": 9,
+    "bos_deger": 6
+  },
+  "kafka_on_simulasyon": {
+    "urun": {
+      "bolum_sayilari": [
+        994,
+        667,
+        808,
+        1448,
+        827,
+        1766,
+        954,
+        2521
+      ],
+      "en_dolu_bolum_bolu_ortalama": 2.0198
+    },
+    "magaza": {
+      "bolum_sayilari": [
+        1795,
+        332,
+        1760,
+        1859,
+        1383,
+        1410,
+        750,
+        696
+      ],
+      "en_dolu_bolum_bolu_ortalama": 1.4894
+    },
+    "magaza-urun": {
+      "bolum_sayilari": [
+        1151,
+        1357,
+        1115,
+        1253,
+        1307,
+        1327,
+        1273,
+        1202
+      ],
+      "en_dolu_bolum_bolu_ortalama": 1.0872
+    }
+  },
+  "senaryo": {
+    "hiz": 900,
+    "tepe_carpan": 8,
+    "uyari_suresi_s": 600,
+    "gec_orani": 0.05,
+    "gec_en_fazla_dk": 10,
+    "kayip_siniri": 0.01,
+    "saklama_gun": 365,
+    "servis_ms": 2000,
+    "gunluk_olay": 77760000,
+    "tepe_olay_sn": 7200,
+    "saklama_tb_1000_tabanli": 4.349529,
+    "saklama_tb_10x": 43.49529,
+    "saklama_tb_100x": 434.952901
+  }
+}

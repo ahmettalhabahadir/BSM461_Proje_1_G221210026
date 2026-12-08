@@ -1,0 +1,83 @@
+== Physical Plan ==
+TakeOrderedAndProject (13)
++- * HashAggregate (12)
+   +- Exchange (11)
+      +- * HashAggregate (10)
+         +- * Project (9)
+            +- * BroadcastHashJoin Inner BuildRight (8)
+               :- * Project (4)
+               :  +- * Filter (3)
+               :     +- * ColumnarToRow (2)
+               :        +- Scan parquet  (1)
+               +- BroadcastExchange (7)
+                  +- * Filter (6)
+                     +- Scan csv  (5)
+
+
+(1) Scan parquet 
+Output [4]: [urun_id#5651, adet#5652, tur#5654, tarih#5655]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis-rapor]
+PartitionFilters: [isnotnull(tarih#5655), (tarih#5655 >= 2026-11-19), (tarih#5655 <= 2026-12-02)]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,tur:string>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [4]: [urun_id#5651, adet#5652, tur#5654, tarih#5655]
+
+(3) Filter [codegen id : 2]
+Input [4]: [urun_id#5651, adet#5652, tur#5654, tarih#5655]
+Condition : ((isnotnull(tur#5654) AND (tur#5654 = satis)) AND isnotnull(urun_id#5651))
+
+(4) Project [codegen id : 2]
+Output [2]: [urun_id#5651, adet#5652]
+Input [4]: [urun_id#5651, adet#5652, tur#5654, tarih#5655]
+
+(5) Scan csv 
+Output [3]: [urun_id#5634, kategori#5635, marka#5636]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string>
+
+(6) Filter [codegen id : 1]
+Input [3]: [urun_id#5634, kategori#5635, marka#5636]
+Condition : isnotnull(urun_id#5634)
+
+(7) BroadcastExchange
+Input [3]: [urun_id#5634, kategori#5635, marka#5636]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=3805]
+
+(8) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [urun_id#5651]
+Right keys [1]: [urun_id#5634]
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 2]
+Output [4]: [urun_id#5651, adet#5652, kategori#5635, marka#5636]
+Input [5]: [urun_id#5651, adet#5652, urun_id#5634, kategori#5635, marka#5636]
+
+(10) HashAggregate [codegen id : 2]
+Input [4]: [urun_id#5651, adet#5652, kategori#5635, marka#5636]
+Keys [3]: [urun_id#5651, kategori#5635, marka#5636]
+Functions [1]: [partial_sum(adet#5652)]
+Aggregate Attributes [1]: [sum#6868L]
+Results [4]: [urun_id#5651, kategori#5635, marka#5636, sum#6869L]
+
+(11) Exchange
+Input [4]: [urun_id#5651, kategori#5635, marka#5636, sum#6869L]
+Arguments: hashpartitioning(urun_id#5651, kategori#5635, marka#5636, 8), ENSURE_REQUIREMENTS, [plan_id=3811]
+
+(12) HashAggregate [codegen id : 3]
+Input [4]: [urun_id#5651, kategori#5635, marka#5636, sum#6869L]
+Keys [3]: [urun_id#5651, kategori#5635, marka#5636]
+Functions [1]: [sum(adet#5652)]
+Aggregate Attributes [1]: [sum(adet#5652)#6748L]
+Results [4]: [urun_id#5651, kategori#5635, marka#5636, sum(adet#5652)#6748L AS satis_adedi#6749L]
+
+(13) TakeOrderedAndProject
+Input [4]: [urun_id#5651, kategori#5635, marka#5636, satis_adedi#6749L]
+Arguments: 10, [satis_adedi#6749L DESC NULLS LAST, urun_id#5651 ASC NULLS FIRST], [urun_id#5651, kategori#5635, marka#5636, satis_adedi#6749L]
+
+
