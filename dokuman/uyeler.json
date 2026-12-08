@@ -1,25 +1,25 @@
 {
   "_aciklama": "Kapak, katkı beyanı ve YZ beyanı bu dosyadan doldurulur. Boş bırakılan alan PDF'te kırmızı 'DOLDURUN' olarak görünür. Doldurduktan sonra: python dokuman/pdf_olustur.py",
-  "sube": "1. öğretim, A grubu",
-  "depo": "https://github.com/ahmettalhabahadir/BSM461_Proje_1_B231210038",
+  "sube": "1. öğretim, A grubu (üç üye)",
+  "depo": "https://github.com/ahmettalhabahadir/BSM461_Proje_1_G221210026",
   "uyeler": [
     {
-      "ad": "",
-      "numara": "",
-      "sorumluluk": "Akış hattı: Kafka konusu ve anahtar seçimi, Spark Structured Streaming işi (stok ve saatlik ciro), MongoDB modeli, pano; watermark, çökme ve Kafka kesintisi deneyleri.",
-      "onay": ""
-    },
-    {
-      "ad": "",
-      "numara": "",
-      "sorumluluk": "Toplu hat: temizleme ve karantina, Parquet/Delta yazımı, biçim ve join karşılaştırmaları, explain() ve Spark UI incelemesi, atomik yazma deneyleri, toplu soru grafikleri.",
-      "onay": ""
-    },
-    {
-      "ad": "",
-      "numara": "",
+      "ad": "Ahmet Talha Bahadır",
+      "numara": "B231210038",
       "sorumluluk": "Ölçek hesabı ve ölçüm araçları (olcumler.csv), bölüm dağılımı ölçümü, veri kalitesi ve KVKK notu, rapor ve sunumun yazımı, kanıt klasörünün düzeni.",
-      "onay": ""
+      "onay": "Onaylandı"
+    },
+    {
+      "ad": "Mehmet Can Bayar",
+      "numara": "B231210042",
+      "sorumluluk": "Akış hattı: Kafka konusu ve anahtar seçimi, Spark Structured Streaming işi (stok ve saatlik ciro), MongoDB modeli, pano; watermark, çökme ve Kafka kesintisi deneyleri.",
+      "onay": "Onaylandı"
+    },
+    {
+      "ad": "Semih Alıcı",
+      "numara": "G221210026",
+      "sorumluluk": "Toplu hat: temizleme ve karantina, Parquet/Delta yazımı, biçim ve join karşılaştırmaları, explain() ve Spark UI incelemesi, atomik yazma deneyleri, toplu soru grafikleri.",
+      "onay": "Onaylandı"
     }
   ],
   "yz_beyani": [
@@ -30,8 +30,8 @@
     },
     {
       "arac": "Claude Code (Anthropic)",
-      "adim": "Teslim öncesi deneyler: 3 milyon olaylık koşu, watermark stres koşuları, tepe yük, çökme–yeniden başlatma, yazma kesme deneyleri; olcum_akis.py kayıp hesabı ve stok denetimi düzeltmesi; rapor grafikleri; rapor ve sunum metni",
-      "kapsam": "Deney betikleri ve ölçüm aracı düzeltmeleri önerildi ve çalıştırıldı; Spark'ın watermark sayacının olay kaybını eksik gösterdiği tutarsızlık bu sırada bulundu. Rapor metni taslak olarak yazıldı; her sayı kanit/ dosyalarıyla grup tarafından karşılaştırıldı."
+      "adim": "Teslim öncesi deneyler (G221210026 kartıyla bütün ölçümlerin yeniden alınması: 3 milyon olaylık toplu koşu, watermark, tepe ve stres yükü, çökme, Kafka kesintisi, yazma kesme); 1 s tetikli durumlu akış tasarımına geçiş; olcum_akis.py gecikme ve kayıp hesabı; rapor grafikleri; rapor ve sunum metni",
+      "kapsam": "Deney betikleri ve kod değişiklikleri önerildi ve çalıştırıldı; durum checkpoint'inin S3'te 5 s sınırını aştığı bu sırada ölçüldü. Rapor metni taslak olarak yazıldı; her sayı kanit/ dosyalarıyla grup tarafından karşılaştırıldı."
     }
   ]
 }

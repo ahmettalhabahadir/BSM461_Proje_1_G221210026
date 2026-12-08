@@ -53,7 +53,7 @@ def olc(grup, adet, bolum, kimlik):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--grup", default="B231210038")
+    ap.add_argument("--grup", default="G221210026")
     ap.add_argument("--adet", type=int, default=10000)
     ap.add_argument("--bolum", type=int, default=8)
     ap.add_argument("--kimlik", required=True)

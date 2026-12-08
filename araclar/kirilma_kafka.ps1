@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory)] [ValidatePattern('^[a-z0-9][a-z0-9-]{0,39}$')] [string] $Deney,
     [ValidateRange(5, 120)] [int] $KesintiSaniye = 20
 )

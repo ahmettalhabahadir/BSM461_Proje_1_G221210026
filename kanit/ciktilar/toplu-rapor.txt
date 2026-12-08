@@ -1,0 +1,3 @@
+16:37:21 WARN MemoryManager: Total allocation exceeds 95.00% (2,040,109,440 bytes) of heap memory
+Scaling row group sizes to 95.00% for 16 writers
+Spark UI 240 saniye açık kalacak: http://9544a8f20396:4040

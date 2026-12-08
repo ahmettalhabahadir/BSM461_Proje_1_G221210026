@@ -38,8 +38,8 @@ def stok_tabanini_oku(spark, a):
             .select("urun_id", F.col("baslangic_stok").alias("stok"), F.coalesce("esik", F.lit(1)).alias("esik")))
 
 
-def stok_sorgusunu_baslat(spark, a, yollar, stok, taban, ilerleme):
-    kaynak = (
+def kafka_kaynagi(spark, a):
+    return (
         spark.readStream.format("kafka").option("kafka.bootstrap.servers", a.kafka)
         .option("subscribe", a.konu).option("startingOffsets", "earliest").option("failOnDataLoss", "true")
         .option("maxOffsetsPerTrigger", a.max_ofset).load()
@@ -47,6 +47,18 @@ def stok_sorgusunu_baslat(spark, a, yollar, stok, taban, ilerleme):
                     "offset AS ofset", "timestamp AS kafka_zamani")
     )
 
+
+def tekil_hareketler(spark, a):
+    """Hızlı yol: geçerli olaylar, watermark içinde siparis_id'ye göre tekilleştirilmiş hareketler."""
+    olaylar = (olaylari_coz(kafka_kaynagi(spark, a)).filter(F.col("kusur").isNull())
+               .withWatermark("olay_zamani", f"{a.watermark_dakika} minutes")
+               # Olay zamanı anahtarda olduğu için durum, watermark geçince silinir (tam tekrarlar aynı zamanı taşır).
+               .dropDuplicates(["siparis_id", "olay_zamani"]))
+    return hareketler(olaylar)
+
+
+def ham_sorgusunu_baslat(spark, a, yollar):
+    """Denetim yolu: ham kayıtları ve tekil olay günlüğünü Delta'ya yazar (toplu iş ve doğrulama için)."""
     def isleme(batch, batch_id):
         ham = batch.persist(StorageLevel.MEMORY_AND_DISK)
         try:
@@ -57,42 +69,43 @@ def stok_sorgusunu_baslat(spark, a, yollar, stok, taban, ilerleme):
              .option("txnVersion", batch_id).save(yollar["ham"]))
             siralama = Window.partitionBy("siparis_id").orderBy("bolum", "ofset")
             aday = (olaylari_coz(ham).filter(F.col("kusur").isNull()).select(*GUNLUK_ALANLAR)
-                    .withColumn("sira", F.row_number().over(siralama)).filter("sira = 1").drop("sira")
-                    .persist(StorageLevel.MEMORY_AND_DISK))
-            try:
-                if aday.isEmpty():
-                    return
-                gunluk = DeltaTable.forPath(spark, yollar["olay"])
-                (gunluk.alias("hedef").merge(aday.alias("girdi"), "hedef.siparis_id = girdi.siparis_id")
-                 .whenNotMatchedInsertAll().execute())
-                etkilenen = aday.select("urun_id").distinct()
-                delta = gunluk.toDF().join(F.broadcast(etkilenen), "urun_id", "inner")
-                toplam = hareketler(delta).groupBy("urun_id").agg(F.sum("stok_farki").alias("fark"))
-                durum = (taban.join(toplam, "urun_id")
-                         .select("urun_id", (F.col("stok") + F.col("fark")).alias("stok"), "esik"))
-                stok_yaz(stok, a.deney, (s.asDict() for s in durum.toLocalIterator()))
-                en_eski = aday.agg(F.min(F.unix_millis("kafka_zamani")).alias("ms")).first().ms
-                if en_eski is not None:
-                    gecikme = round(datetime.now(timezone.utc).timestamp() * 1000 - en_eski)
-                    raporla(ilerleme, {"tanim": "stok_guncelleme", "batchId": batch_id, "gecikme_ust_ms": gecikme})
-            finally:
-                aday.unpersist()
+                    .withColumn("sira", F.row_number().over(siralama)).filter("sira = 1").drop("sira"))
+            (DeltaTable.forPath(spark, yollar["olay"]).alias("hedef")
+             .merge(aday.alias("girdi"), "hedef.siparis_id = girdi.siparis_id")
+             .whenNotMatchedInsertAll().execute())
             if a.test_kes_batch == batch_id:
                 raise RuntimeError(f"Deney kesintisi: yığın {batch_id} yazıldı, checkpoint onayı verilmedi.")
         finally:
             ham.unpersist()
 
-    return (kaynak.writeStream.queryName("satis-stok").foreachBatch(isleme)
+    return (kafka_kaynagi(spark, a).writeStream.queryName("satis-ham").foreachBatch(isleme)
+            .option("checkpointLocation", yollar["ham_checkpoint"])
+            .trigger(processingTime=f"{a.denetim_tetik_s} seconds").start())
+
+
+def stok_sorgusunu_baslat(spark, a, yollar, stok, taban, ilerleme):
+    toplam = (tekil_hareketler(spark, a).groupBy("urun_id")
+              .agg(F.sum("stok_farki").alias("fark")))
+
+    def yayinla(batch, batch_id):
+        satirlar = batch.collect()
+        if not satirlar:
+            return
+        # Durum deposu çalıştırma başından beri net farkı tutar; MongoDB'ye mutlak stok yazılır.
+        stok_yaz(stok, a.deney, ({"urun_id": r.urun_id, "stok": taban[r.urun_id][0] + r.fark,
+                                  "esik": taban[r.urun_id][1]} for r in satirlar if r.urun_id in taban))
+        raporla(ilerleme, {"tanim": "stok_guncelleme", "batchId": batch_id, "urun": len(satirlar),
+                           "yazildi_ms": round(datetime.now(timezone.utc).timestamp() * 1000)})
+
+    return (toplam.writeStream.queryName("satis-stok").outputMode("update").foreachBatch(yayinla)
             .option("checkpointLocation", yollar["stok_checkpoint"])
             .trigger(processingTime=f"{a.tetik_s} seconds").start())
 
 
 def ciro_sorgusunu_baslat(spark, a, yollar, ciro, ilerleme):
-    kaynak = (spark.readStream.format("delta").option("withEventTimeOrder", "true").load(yollar["olay"])
-              .withWatermark("olay_zamani", f"{a.watermark_dakika} minutes"))
-    sorgu = saatlik_ciro(kaynak).select("magaza_id", "net_kurus", "olay_sayisi",
-                                       F.unix_seconds("window.start").alias("bas_epoch"),
-                                       F.unix_seconds("window.end").alias("son_epoch"))
+    sorgu = saatlik_ciro(tekil_hareketler(spark, a)).select(
+        "magaza_id", "net_kurus", "olay_sayisi",
+        F.unix_seconds("window.start").alias("bas_epoch"), F.unix_seconds("window.end").alias("son_epoch"))
 
     def yayinla(batch, batch_id):
         belgeler = []
@@ -103,7 +116,8 @@ def ciro_sorgusunu_baslat(spark, a, yollar, ciro, ilerleme):
             belgeler.append(s)
         ciro_yaz(ciro, a.deney, belgeler)
         if belgeler:
-            raporla(ilerleme, {"tanim": "ciro_guncelleme", "batchId": batch_id, "pencere": len(belgeler)})
+            raporla(ilerleme, {"tanim": "ciro_guncelleme", "batchId": batch_id, "pencere": len(belgeler),
+                               "yazildi_ms": round(datetime.now(timezone.utc).timestamp() * 1000)})
 
     return (sorgu.writeStream.queryName("satis-ciro").outputMode("update").foreachBatch(yayinla)
             .option("checkpointLocation", yollar["ciro_checkpoint"])
@@ -116,13 +130,16 @@ def calistir(spark, a, baglanti):
     indeksleri_kur(stok, ciro)
     a.kanit.mkdir(parents=True, exist_ok=True)
     ilerleme = a.kanit / f"akis-{a.deney}.jsonl"
-    taban = stok_tabanini_oku(spark, a).cache()
-    stok_yaz(stok, a.deney, (s.asDict() for s in taban.toLocalIterator()), ilk=True)
+    taban_df = stok_tabanini_oku(spark, a)
+    taban_satir = [s.asDict() for s in taban_df.collect()]
+    stok_yaz(stok, a.deney, taban_satir, ilk=True)
+    taban = {s["urun_id"]: (s["stok"], s["esik"]) for s in taban_satir}
     if not DeltaTable.isDeltaTable(spark, yollar["olay"]):
         bos = olaylari_coz(spark.createDataFrame([], HAM_SEMA)).select(*GUNLUK_ALANLAR)
         bos.write.format("delta").mode("error").save(yollar["olay"])
     sorgular = []
     try:
+        sorgular.append(ham_sorgusunu_baslat(spark, a, yollar))
         sorgular.append(stok_sorgusunu_baslat(spark, a, yollar, stok, taban, ilerleme))
         sorgular.append(ciro_sorgusunu_baslat(spark, a, yollar, ciro, ilerleme))
         gorulen = {}
@@ -146,7 +163,6 @@ def calistir(spark, a, baglanti):
         for sorgu in sorgular:
             if sorgu.isActive:
                 sorgu.stop()
-        taban.unpersist()
 
 
 def main():
@@ -158,14 +174,15 @@ def main():
     ap.add_argument("--depo", help="Deneyler için alternatif Delta ve checkpoint kökü")
     ap.add_argument("--baslangic-stok", default=BASLANGIC_STOK)
     ap.add_argument("--esik", default=ESIK)
-    ap.add_argument("--watermark-dakika", type=int, default=12)
-    ap.add_argument("--tetik-s", type=int, default=10)
+    ap.add_argument("--watermark-dakika", type=int, default=32)
+    ap.add_argument("--tetik-s", type=int, default=1, help="stok ve ciro sorgularının tetik aralığı")
+    ap.add_argument("--denetim-tetik-s", type=int, default=10, help="ham Delta ve olay günlüğü yazımının tetik aralığı")
     ap.add_argument("--max-ofset", type=int, default=100000)
     ap.add_argument("--test-kes-batch", type=int)
     ap.add_argument("--kanit", type=Path, default=ROOT / "kanit" / "ciktilar")
     a = ap.parse_args()
     a.konu = a.konu or f"satislar-{a.deney}"
-    if min(a.watermark_dakika, a.tetik_s, a.max_ofset) < 1:
+    if min(a.watermark_dakika, a.tetik_s, a.denetim_tetik_s, a.max_ofset) < 1:
         ap.error("Watermark, tetik süresi ve en fazla ofset pozitif olmalı.")
     spark = spark_oturumu(f"satis-akis-{a.deney}")
     try:

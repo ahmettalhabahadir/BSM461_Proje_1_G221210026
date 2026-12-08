@@ -19,7 +19,7 @@
   <text class="b" x="15" y="62">Kit üreticisi</text>
   <text class="a" x="15" y="80">uretici.py · Python 3.12</text>
   <text class="a" x="15" y="96">satış / iade / stok girişi</text>
-  <text class="a" x="15" y="112">grup B231210038</text>
+  <text class="a" x="15" y="112">grup G221210026</text>
 
   <rect class="k" x="172" y="20" width="150" height="110"/>
   <text class="r" x="182" y="40">TOPLAMA</text>
@@ -38,9 +38,9 @@
   <rect class="k" x="506" y="20" width="155" height="110"/>
   <text class="r" x="516" y="40">AKIŞ İŞLEME</text>
   <text class="b" x="516" y="62">Spark 3.5.3 SSS</text>
-  <text class="a" x="516" y="80">stok: foreachBatch, 10 s</text>
-  <text class="a" x="516" y="96">ciro: 1 sa pencere</text>
-  <text class="a" x="516" y="112">watermark 12 dk</text>
+  <text class="a" x="516" y="80">stok + ciro: durumlu, 1 s</text>
+  <text class="a" x="516" y="96">tekilleştirme + 1 sa pencere</text>
+  <text class="a" x="516" y="112">watermark 32 dk · ham 10 s</text>
 
   <rect class="k" x="678" y="20" width="150" height="110"/>
   <text class="r" x="688" y="40">SERVİS DEPOSU</text>
@@ -67,7 +67,7 @@
   <text class="r" x="182" y="235">HAM DEPOLAMA · nesne deposu</text>
   <text class="b" x="182" y="257">SeaweedFS 4.48 (S3 API)</text>
   <text class="a" x="182" y="275">ham/satis/tarih=YYYY-MM-DD/*.jsonl · boyut CSV</text>
-  <text class="a" x="182" y="291">akış ham Delta · olay günlüğü Delta · checkpoint</text>
+  <text class="a" x="182" y="291">akış ham Delta · olay günlüğü Delta (10 s)</text>
   <text class="a" x="182" y="307">islenmis/satis (Parquet gzip) · tablolar/satis (Delta)</text>
   <text class="a" x="182" y="323">tek düğüm · tek kopya (kit)</text>
 
@@ -83,7 +83,7 @@
   <text class="e" x="20" y="200">--toplu</text>
   <path class="o" d="M489,275 H504"/>
   <path class="o" d="M583,130 V170 H330 V213"/>
-  <text class="e" x="345" y="165">ham Delta + olay günlüğü (idempotent)</text>
+  <text class="e" x="345" y="165">ham Delta + olay günlüğü (denetim yolu, idempotent)</text>
   <path class="o" d="M640,213 V132"/>
   <text class="e" x="646" y="190">ürün stok eşikleri</text>
   <path class="o" d="M828,290 H920 V132"/>

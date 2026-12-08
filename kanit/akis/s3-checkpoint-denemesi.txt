@@ -1,0 +1,7 @@
+Deneme koşusu deneme2: stok ve ciro sorgularının durum checkpoint'i S3'te (s3a://islenmis/satis-checkpoint/...), 50 olay/s, 40 s, 1 s tetik
+yığın | kayıt | triggerExecution ms | addBatch ms | durum commit ms (8 bölüm toplamı: stateStoreSave + dedupe)
+1 | 300 | 4612 | 4355 | 9814
+2 | 251 | 10496 | 10259 | 32852
+3 | 550 | 9221 | 8997 | 36831
+4 | 450 | 9253 | 9076 | 23993
+5 | 451 | 8016 | 7840 | 23617

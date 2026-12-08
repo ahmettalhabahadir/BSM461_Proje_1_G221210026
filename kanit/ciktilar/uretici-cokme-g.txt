@@ -1,0 +1,19 @@
+→ Kafka 'satislar-cokme-g' · acks=all · idempotent=açık
+→ Kafka 'satislar-cokme-g' konusuna saniyede ~50 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+  6.500 olay gönderildi
+  7.000 olay gönderildi
+  7.500 olay gönderildi
+✓ toplam 7.500 olay
+URETIM {"konu": "satislar-cokme-g", "uretilen": 7500, "uretilen_tekrar": 13, "onaylanan": 7513, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 50, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 150.117}

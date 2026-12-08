@@ -1,0 +1,178 @@
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- TakeOrderedAndProject (12)
+   +- HashAggregate (11)
+      +- Exchange (10)
+         +- HashAggregate (9)
+            +- Project (8)
+               +- BroadcastHashJoin Inner BuildRight (7)
+                  :- Project (3)
+                  :  +- Filter (2)
+                  :     +- Scan parquet  (1)
+                  +- BroadcastExchange (6)
+                     +- Filter (5)
+                        +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PartitionFilters: [isnotnull(tarih#5991), (tarih#5991 >= 2026-11-24), (tarih#5991 <= 2026-12-07)]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,tur:string>
+
+(2) Filter
+Input [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+Condition : ((isnotnull(tur#5990) AND (tur#5990 = satis)) AND isnotnull(urun_id#5987))
+
+(3) Project
+Output [2]: [urun_id#5987, adet#5988]
+Input [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+
+(4) Scan csv 
+Output [3]: [urun_id#5970, kategori#5971, marka#5972]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string>
+
+(5) Filter
+Input [3]: [urun_id#5970, kategori#5971, marka#5972]
+Condition : isnotnull(urun_id#5970)
+
+(6) BroadcastExchange
+Input [3]: [urun_id#5970, kategori#5971, marka#5972]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=2809]
+
+(7) BroadcastHashJoin
+Left keys [1]: [urun_id#5987]
+Right keys [1]: [urun_id#5970]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [4]: [urun_id#5987, adet#5988, kategori#5971, marka#5972]
+Input [5]: [urun_id#5987, adet#5988, urun_id#5970, kategori#5971, marka#5972]
+
+(9) HashAggregate
+Input [4]: [urun_id#5987, adet#5988, kategori#5971, marka#5972]
+Keys [3]: [urun_id#5987, kategori#5971, marka#5972]
+Functions [1]: [partial_sum(adet#5988)]
+Aggregate Attributes [1]: [sum#6145L]
+Results [4]: [urun_id#5987, kategori#5971, marka#5972, sum#6146L]
+
+(10) Exchange
+Input [4]: [urun_id#5987, kategori#5971, marka#5972, sum#6146L]
+Arguments: hashpartitioning(urun_id#5987, kategori#5971, marka#5972, 8), ENSURE_REQUIREMENTS, [plan_id=2814]
+
+(11) HashAggregate
+Input [4]: [urun_id#5987, kategori#5971, marka#5972, sum#6146L]
+Keys [3]: [urun_id#5987, kategori#5971, marka#5972]
+Functions [1]: [sum(adet#5988)]
+Aggregate Attributes [1]: [sum(adet#5988)#6024L]
+Results [4]: [urun_id#5987, kategori#5971, marka#5972, sum(adet#5988)#6024L AS satis_adedi#6025L]
+
+(12) TakeOrderedAndProject
+Input [4]: [urun_id#5987, kategori#5971, marka#5972, satis_adedi#6025L]
+Arguments: 10, [satis_adedi#6025L DESC NULLS LAST, urun_id#5987 ASC NULLS FIRST], [urun_id#5987, kategori#5971, marka#5972, satis_adedi#6025L]
+
+(13) AdaptiveSparkPlan
+Output [4]: [urun_id#5987, kategori#5971, marka#5972, satis_adedi#6025L]
+Arguments: isFinalPlan=false
+
+
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- Sort (14)
+   +- Exchange (13)
+      +- Project (12)
+         +- HashAggregate (11)
+            +- Exchange (10)
+               +- HashAggregate (9)
+                  +- Project (8)
+                     +- BroadcastHashJoin Inner BuildRight (7)
+                        :- Project (3)
+                        :  +- Filter (2)
+                        :     +- Scan parquet  (1)
+                        +- BroadcastExchange (6)
+                           +- Filter (5)
+                              +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PartitionFilters: [isnotnull(tarih#5991), (tarih#5991 >= 2026-11-24), (tarih#5991 <= 2026-12-07)]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,adet:int,tur:string>
+
+(2) Filter
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+Condition : (tur#5990 IN (satis,iade) AND isnotnull(magaza_id#5986))
+
+(3) Project
+Output [3]: [magaza_id#5986, adet#5988, tur#5990]
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+
+(4) Scan csv 
+Output [2]: [magaza_id#5978, sehir#5979]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/magazalar.csv]
+PushedFilters: [IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,sehir:string>
+
+(5) Filter
+Input [2]: [magaza_id#5978, sehir#5979]
+Condition : isnotnull(magaza_id#5978)
+
+(6) BroadcastExchange
+Input [2]: [magaza_id#5978, sehir#5979]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=2874]
+
+(7) BroadcastHashJoin
+Left keys [1]: [magaza_id#5986]
+Right keys [1]: [magaza_id#5978]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [4]: [magaza_id#5986, adet#5988, tur#5990, sehir#5979]
+Input [5]: [magaza_id#5986, adet#5988, tur#5990, magaza_id#5978, sehir#5979]
+
+(9) HashAggregate
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, sehir#5979]
+Keys [2]: [magaza_id#5986, sehir#5979]
+Functions [2]: [partial_sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END), partial_sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)]
+Aggregate Attributes [2]: [sum#6227L, sum#6228L]
+Results [4]: [magaza_id#5986, sehir#5979, sum#6229L, sum#6230L]
+
+(10) Exchange
+Input [4]: [magaza_id#5986, sehir#5979, sum#6229L, sum#6230L]
+Arguments: hashpartitioning(magaza_id#5986, sehir#5979, 8), ENSURE_REQUIREMENTS, [plan_id=2879]
+
+(11) HashAggregate
+Input [4]: [magaza_id#5986, sehir#5979, sum#6229L, sum#6230L]
+Keys [2]: [magaza_id#5986, sehir#5979]
+Functions [2]: [sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END), sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)]
+Aggregate Attributes [2]: [sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END)#6051L, sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)#6053L]
+Results [4]: [magaza_id#5986, sehir#5979, sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END)#6051L AS iade_adedi#6052L, sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)#6053L AS satis_adedi#6054L]
+
+(12) Project
+Output [5]: [magaza_id#5986, sehir#5979, iade_adedi#6052L, satis_adedi#6054L, CASE WHEN (satis_adedi#6054L > 0) THEN (cast(iade_adedi#6052L as double) / cast(satis_adedi#6054L as double)) END AS iade_orani#6059]
+Input [4]: [magaza_id#5986, sehir#5979, iade_adedi#6052L, satis_adedi#6054L]
+
+(13) Exchange
+Input [5]: [magaza_id#5986, sehir#5979, iade_adedi#6052L, satis_adedi#6054L, iade_orani#6059]
+Arguments: rangepartitioning(iade_orani#6059 DESC NULLS LAST, magaza_id#5986 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2883]
+
+(14) Sort
+Input [5]: [magaza_id#5986, sehir#5979, iade_adedi#6052L, satis_adedi#6054L, iade_orani#6059]
+Arguments: [iade_orani#6059 DESC NULLS LAST, magaza_id#5986 ASC NULLS FIRST], true, 0
+
+(15) AdaptiveSparkPlan
+Output [5]: [magaza_id#5986, sehir#5979, iade_adedi#6052L, satis_adedi#6054L, iade_orani#6059]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,22 @@
+→ Kafka 'satislar-wm32' · acks=all · idempotent=açık
+→ Kafka 'satislar-wm32' konusuna saniyede ~200 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  2.000 olay gönderildi
+  4.000 olay gönderildi
+  6.000 olay gönderildi
+  8.000 olay gönderildi
+  10.000 olay gönderildi
+  12.000 olay gönderildi
+  14.000 olay gönderildi
+  16.000 olay gönderildi
+  18.000 olay gönderildi
+  20.000 olay gönderildi
+  22.000 olay gönderildi
+  24.000 olay gönderildi
+  26.000 olay gönderildi
+  28.000 olay gönderildi
+  30.000 olay gönderildi
+  32.000 olay gönderildi
+  34.000 olay gönderildi
+  36.000 olay gönderildi
+✓ toplam 36.000 olay
+URETIM {"konu": "satislar-wm32", "uretilen": 36000, "uretilen_tekrar": 73, "onaylanan": 36073, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 200, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 180.033}

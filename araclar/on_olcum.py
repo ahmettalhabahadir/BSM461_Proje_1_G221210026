@@ -58,7 +58,7 @@ def on_olcum(grup, ornek):
 
 def main():
     ap = argparse.ArgumentParser(description="Kit üreticisiyle Kafka çalıştırmadan ilk boyut ve bölümleme hesabı")
-    ap.add_argument("--grup", default="B231210038")
+    ap.add_argument("--grup", default="G221210026")
     ap.add_argument("--ornek", type=int, default=10000)
     a = ap.parse_args()
     if a.ornek < 10:

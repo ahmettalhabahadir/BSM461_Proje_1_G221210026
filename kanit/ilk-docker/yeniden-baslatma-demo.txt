@@ -1,1 +1,0 @@
-Demo aynı S3 checkpoint ile yeniden başlatıldı; ciro 96000 kuruş ve 3 tekil olay olarak kaldı.

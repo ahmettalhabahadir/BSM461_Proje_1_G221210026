@@ -1,0 +1,23 @@
+%6|1796749895.470|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 49383ms in state UP)
+%3|1796749896.129|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 1ms in state CONNECT)
+%3|1796749896.316|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 1ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796749909.213|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8003ms in state CONNECT)
+%3|1796749914.149|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3935ms in state CONNECT)
+%3|1796749920.213|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796749930.213|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+→ Kafka 'satislar-kesinti-g' · acks=all · idempotent=açık
+→ Kafka 'satislar-kesinti-g' konusuna saniyede ~50 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+✓ toplam 6.000 olay
+URETIM {"konu": "satislar-kesinti-g", "uretilen": 6000, "uretilen_tekrar": 10, "onaylanan": 6010, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 50, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 120.08}

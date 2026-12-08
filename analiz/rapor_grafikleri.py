@@ -32,22 +32,67 @@ def sayi(x):
 
 
 def watermark():
-    fig, eksenler = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", sharey=True)
-    for ax, (deney, etiket) in zip(eksenler, (("wm12", "Watermark 12 dk"), ("wm130", "Watermark 130 dk"))):
-        ozet = json.loads((KANIT / "akis-docker" / f"ozet-{deney}.json").read_text(encoding="utf-8"))
-        pencereler = ozet["saatlik_pencereler"]
-        saat = [p["pencere_utc"][11:16] + " UTC" for p in pencereler]
-        x = range(len(saat))
-        ax.bar([i - .2 for i in x], [p["kabul_edilen_olay"] for p in pencereler], .4, color=GRI, label="Kabul edilen olay")
-        ax.bar([i + .2 for i in x], [p["ciroda_sayilan"] for p in pencereler], .4, color=KOYU, label="Ciroda sayılan")
-        for i, p in enumerate(pencereler):
-            ax.text(i + .2, p["ciroda_sayilan"], sayi(p["ciroda_sayilan"]), ha="center", va="bottom", fontsize=9)
-        ax.set_xticks(list(x), saat)
-        kayip = ozet["watermark_kayip_yuzde"]
-        eksen(ax, f"{etiket} · kayıp %{kayip:.2f}".replace(".", ","), "Saatlik pencere başlangıcı", "Olay")
-    eksenler[0].legend(frameon=False)
-    fig.suptitle("Aynı yük (%30 geç, en fazla 120 dk): pencere başına sayılan olay")
+    with open(KANIT / "akis" / "gecikme-wm12g.csv", encoding="utf-8", newline="") as f:
+        dagilim = {int(r["gecikme_dakika_alt"]): int(r["olay"]) for r in csv.DictReader(f)}
+    ozet = {d: json.loads((KANIT / "akis" / f"ozet-{d}.json").read_text(encoding="utf-8")) for d in ("wm12g", "wm32")}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", width_ratios=(2.2, 1))
+    dakika = [d for d in sorted(dagilim) if d >= 1]
+    a1.bar(dakika, [dagilim[d] for d in dakika], .8, align="edge",
+           color=[VURGU if d >= 12 else ACIK for d in dakika])
+    for sinir, ad in ((12, "watermark 12 dk"), (32, "watermark 32 dk")):
+        a1.axvline(sinir, color="black", lw=1, ls="--")
+        a1.text(sinir - .3, max(dagilim[d] for d in dakika) * 1.02, ad, ha="right", fontsize=9)
+    a1.set_xlim(0, 34)
+    gec = sum(dagilim[d] for d in dakika)
+    gec12 = sum(dagilim[d] for d in dakika if d >= 12)
+    eksen(a1, f"Geç olayların gecikmesi ({sayi(gec)} olay ≥ 1 dk; {sayi(gec12)} olay ≥ 12 dk)",
+          "Gecikme (Kafka zamanı − olay zamanı), dakika", "Olay")
+    kayip = [ozet[d]["watermark_kayip_yuzde"] for d in ("wm12g", "wm32")]
+    a2.bar(["12 dk", "32 dk"], kayip, color=[VURGU, KOYU], width=.55)
+    for i, (d, k) in enumerate(zip(("wm12g", "wm32"), kayip)):
+        etiket = f"%{k:.2f}".replace(".", ",") + f"\n({sayi(ozet[d]['watermark_nedeniyle_sayilmayan_olay'])} olay)"
+        a2.text(i, k, etiket,
+                ha="center", va="bottom", fontsize=9)
+    a2.axhline(0.1, color="black", lw=1, ls="--")
+    a2.text(1.3, 0.11, "kart sınırı %0,1", ha="right", fontsize=9)
+    a2.set_ylim(0, max(kayip) * 1.35)
+    eksen(a2, "Ciroda sayılmayan olay", "Watermark", "%")
+    fig.suptitle(f"Aynı yük, senaryo kartı koşulu (%1 geç, en fazla 30 dk), {sayi(ozet['wm32']['gecerli_tekil_olay'])} tekil olay")
     kaydet(fig, "grafik-watermark.png")
+
+
+def yigin_sureleri(deney, sorgu="satis-stok"):
+    sureler = []
+    for satir in (KANIT / "ciktilar" / f"akis-{deney}.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(satir)
+        if r.get("name") == sorgu and r.get("numInputRows", 0) > 0:
+            sureler.append(r["durationMs"]["triggerExecution"] / 1000)
+    return sorted(sureler)
+
+
+def uyari():
+    kosular = (("wm32", "200 olay/s"), ("tepe-g", "1.800 olay/s\n(kartın tepesi)"), ("stres-g", "7.200 olay/s\n(tepenin 4 katı)"))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", width_ratios=(1.6, 1))
+    for i, (deney, ad) in enumerate(kosular):
+        o = json.loads((KANIT / "akis" / f"ozet-{deney}.json").read_text(encoding="utf-8"))
+        degerler = [o[f"stok_uyari_gecikme_ust_{k}_ms"] / 1000 for k in ("ortanca", "p95", "en_cok")]
+        for j, (d, renk) in enumerate(zip(degerler, (ACIK, KOYU, GRI))):
+            a1.bar(i + (j - 1) * .26, d, .26, color=renk, label=("ortanca", "p95", "en çok")[j] if i == 0 else None)
+            a1.text(i + (j - 1) * .26, d, f"{d:.1f}".replace(".", ","), ha="center", va="bottom", fontsize=8)
+    a1.axhline(5, color=VURGU, lw=1.2, ls="--")
+    a1.text(2.45, 5.15, "kart: 5 s", ha="right", color=VURGU, fontsize=9)
+    a1.set_xticks(range(3), [k[1] for k in kosular])
+    eksen(a1, "Stok uyarısı: olay Kafka'da → MongoDB'de (üst sınır)", "", "Saniye")
+    a1.legend(frameon=False, loc="upper left")
+    s3, yerel = yigin_sureleri("deneme2"), yigin_sureleri("deneme3")
+    a2.bar(["S3 (s3a://)", "yerel disk\n(Docker volume)"], [s3[len(s3) // 2], yerel[len(yerel) // 2]],
+           color=[VURGU, KOYU], width=.55)
+    for i, x in enumerate((s3, yerel)):
+        a2.text(i, x[len(x) // 2], f"ortanca {x[len(x) // 2]:.2f} s\nen çok {x[-1]:.2f} s".replace(".", ","),
+                ha="center", va="bottom", fontsize=9)
+    a2.set_ylim(0, s3[len(s3) // 2] * 1.35)
+    eksen(a2, "Stok yığını süresi, durum checkpoint'i nerede?", "50 olay/s, 1 s tetik", "Saniye")
+    kaydet(fig, "grafik-uyari.png")
 
 
 def kafka_bolum():
@@ -73,18 +118,20 @@ def olcumler(yol):
 
 
 def bicim_ve_join():
-    satirlar = olcumler(KANIT / "rapor-docker" / "olcumler.csv")
+    satirlar = olcumler(KANIT / "toplu" / "olcumler.csv")
     etiket = ("json", "snappy", "zstd", "gzip")
     boyut = {r["kosul"].split(", ")[1]: float(r["deger"]) / 1e6 for r in satirlar
              if r["deney"] == "Z2" and r["olcut"] == "dosya_boyutu"}
     sure = {r["kosul"].split(", ")[1]: float(r["deger"]) for r in satirlar
             if r["deney"] == "Z2" and r["olcut"] == "ortalama_sure"}
+    deger = {r["olcut"]: float(r["deger"]) for r in satirlar if r["deney"] == "Z10"}
+    temiz = deger["gecerli_ham"] - deger["tam_tekrar"]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
     renk = [VURGU, ACIK, ACIK, KOYU]
     a1.bar(etiket, [boyut[e] for e in etiket], color=renk)
     for i, e in enumerate(etiket):
         a1.text(i, boyut[e], f"{boyut[e]:.1f}".replace(".", ","), ha="center", va="bottom")
-    eksen(a1, "Toplam dosya boyutu (2.988.087 olay)", "", "MB")
+    eksen(a1, f"Toplam dosya boyutu ({sayi(temiz)} olay)", "", "MB")
     a2.bar(etiket, [sure[e] for e in etiket], color=renk)
     for i, e in enumerate(etiket):
         a2.text(i, sure[e], f"{sure[e]:.3f}".replace(".", ","), ha="center", va="bottom")
@@ -109,6 +156,7 @@ def bicim_ve_join():
 def main():
     CIKTI.mkdir(parents=True, exist_ok=True)
     watermark()
+    uyari()
     kafka_bolum()
     bicim_ve_join()
     print("grafikler:", ", ".join(sorted(p.name for p in CIKTI.glob("*.png"))))

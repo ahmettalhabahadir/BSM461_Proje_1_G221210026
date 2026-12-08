@@ -23,7 +23,7 @@ KOK = Path(__file__).resolve().parents[1]
 DOK = KOK / "dokuman"
 RAPOR = DOK / "rapor"
 CIKTI = DOK / "teslim"
-GRUP = "B231210038"
+GRUP = "G221210026"
 SINIR = 25
 TARAYICILAR = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

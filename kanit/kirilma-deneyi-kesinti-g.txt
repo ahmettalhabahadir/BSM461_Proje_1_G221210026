@@ -1,0 +1,28 @@
+2026-12-08T20:11:26.7307830+03:00 Kesinti öncesi bölüm ofsetleri
+satislar-kesinti-g:0:306
+satislar-kesinti-g:1:315
+satislar-kesinti-g:2:292
+satislar-kesinti-g:3:307
+satislar-kesinti-g:4:315
+satislar-kesinti-g:5:306
+satislar-kesinti-g:6:292
+satislar-kesinti-g:7:270
+2026-12-08T20:11:34.0657760+03:00 Kafka durduruluyor
+2026-12-08T20:11:57.9626075+03:00 Kafka başlatılıyor
+2026-12-08T20:12:24.1158044+03:00 Kafka durdurma ve servisin hazır oluşu toplamı 50,04 saniye
+2026-12-08T20:12:24.1218480+03:00 Servis hazır olduktan sonraki bölüm ofsetleri
+satislar-kesinti-g:0:641
+satislar-kesinti-g:1:670
+satislar-kesinti-g:2:638
+satislar-kesinti-g:3:660
+satislar-kesinti-g:4:687
+satislar-kesinti-g:5:630
+satislar-kesinti-g:6:662
+satislar-kesinti-g:7:571
+2026-12-08T20:12:29.1390629+03:00 Üretici teslim özeti ve Spark ilerlemesiyle birlikte değerlendirilecek.
+
+Üretici onayı ile ham Delta karşılaştırması (kanit/akis/ozet-kesinti-g.json)
+6010 Kafka onayı, 6010 ham Delta kaydı, 5986 tekil olay, 5986 ciroda sayılan.
+Kesinti sırasında üretici 'Connection refused' yazdı ve yeniden bağlandı; teslim özetinde başarısız kayıt 0.
+Bağımsız denetim: 37 ciro penceresi ve 449 ürün stoku Delta'daki tekil olaylarla birebir eşleşti.
+Stok uyarı gecikmesi üst sınırı en çok 44570 ms (kesinti dahil).

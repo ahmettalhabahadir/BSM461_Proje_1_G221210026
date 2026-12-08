@@ -54,6 +54,34 @@ def ilerlemeyi_oku(yol):
     return kayitlar, okunamayan
 
 
+def _ms(zaman):
+    return datetime.fromisoformat(zaman.replace("Z", "+00:00")).timestamp() * 1000
+
+
+def uyari_gecikmeleri(ilerlemeler, sorgu, tanim):
+    """Bir olayın MongoDB'de görünmesine kadar geçen sürenin üst sınırı, yığın başına.
+
+    Yığın k'nın ofsetleri yığın k-1 başladıktan sonra sabitlenir; o arada Kafka'ya yazılan en eski olay
+    en geç yığın k'nın MongoDB yazması bittiğinde görünür. Üst sınır = yazma bitişi - yığın k-1 başlangıcı.
+    """
+    baslangic = {}
+    for adim in ilerlemeler:
+        if adim.get("name") == sorgu and "timestamp" in adim:
+            baslangic[adim["batchId"]] = min(baslangic.get(adim["batchId"], 1e18), _ms(adim["timestamp"]))
+    sureler = []
+    for kayit in ilerlemeler:
+        if kayit.get("tanim") != tanim or "yazildi_ms" not in kayit:
+            continue
+        onceki = baslangic.get(kayit["batchId"] - 1, baslangic.get(kayit["batchId"]))
+        if onceki is not None:
+            sureler.append(kayit["yazildi_ms"] - onceki)
+    if not sureler:
+        return {}
+    sureler.sort()
+    return {"en_cok": round(sureler[-1]), "p95": round(sureler[min(len(sureler) - 1, int(0.95 * len(sureler)))]),
+            "ortanca": round(sureler[len(sureler) // 2]), "yigin": len(sureler)}
+
+
 def sonuc_ozeti(spark, a, stok, ciro):
     yol = akis_yollari(a.deney, a.depo)
     ham = spark.read.format("delta").load(yol["ham"])
@@ -80,15 +108,16 @@ def sonuc_ozeti(spark, a, stok, ciro):
         if adim.get("name") != "satis-ciro":
             continue
         anahtar = (adim["id"], adim["batchId"])
-        atilan = sum(d.get("numRowsDroppedByWatermark", 0) for d in adim.get("stateOperators", []))
-        atilan_toplam[anahtar] = max(atilan_toplam.get(anahtar, 0), atilan)
+        # Operatör başına: tekilleştirme (olay düzeyi) ve pencere toplaması (kısmi toplama sonrası satır).
+        atilan = tuple(d.get("numRowsDroppedByWatermark", 0) for d in adim.get("stateOperators", []))
+        atilan_toplam[anahtar] = max(atilan_toplam.get(anahtar, ()), atilan)
         okunan_toplam[anahtar] = adim.get("numInputRows", 0)
-    # Spark'ın sayacı kısmi toplamadan sonraki satırları sayar; olay kaybını göstermez.
-    watermark_atilan = sum(atilan_toplam.values())
+    operator_atilan = [sum(x) for x in zip(*atilan_toplam.values())] if atilan_toplam else []
+    watermark_atilan = sum(operator_atilan)
     ciro_okunan = sum(okunan_toplam.values())
-    # Ciro akışı bütün kabul edilen olayları okuduysa eksik kalan her olay watermark'a takılmıştır.
-    tukendi = ciro_okunan == n_kabul
-    watermark_kayip = ciro_okunan - ciro_sayimi if tukendi else None
+    # Ciro akışı Kafka'daki bütün kayıtları okuduysa eksik kalan her tekil olay watermark'a takılmıştır.
+    tukendi = ciro_okunan == n_ham
+    watermark_kayip = n_kabul - ciro_sayimi if tukendi else None
     beklenen_pencere = {
         r.bas_epoch: r.olay for r in saatlik_ciro(kabul)
         .groupBy(F.unix_seconds("window.start").alias("bas_epoch"))
@@ -102,7 +131,8 @@ def sonuc_ozeti(spark, a, stok, ciro):
          "kabul_edilen_olay": beklenen_pencere[bas], "ciroda_sayilan": gorulen_pencere.get(bas, 0)}
         for bas in sorted(beklenen_pencere)
     ]
-    maksimum_stok = max((s["gecikme_ust_ms"] for s in ilerlemeler if s.get("tanim") == "stok_guncelleme"), default=None)
+    stok_gecikme = uyari_gecikmeleri(ilerlemeler, "satis-stok", "stok_guncelleme")
+    ciro_gecikme = uyari_gecikmeleri(ilerlemeler, "satis-ciro", "ciro_guncelleme")
     aktarim = uretim_sonucu(a.uretim)
     durum = {
         "ham_olay": n_ham,
@@ -111,14 +141,18 @@ def sonuc_ozeti(spark, a, stok, ciro):
         "gecerli_tekil_olay": n_kabul,
         "ciroda_sayilan_olay": ciro_sayimi,
         "su_an_ciroda_eksik_yuzde": round(100 * (n_kabul - ciro_sayimi) / n_kabul, 4),
-        "ciro_akisinin_okudugu_olay": ciro_okunan,
-        "spark_watermark_atilan_kismi_satir": watermark_atilan,
+        "ciro_akisinin_okudugu_kayit": ciro_okunan,
+        "spark_watermark_atilan_satir": watermark_atilan,
         "watermark_nedeniyle_sayilmayan_olay": watermark_kayip,
         "watermark_kayip_yuzde": None if watermark_kayip is None else round(100 * watermark_kayip / n_kabul, 4),
         "ilerleme_okunamayan_satir": okunamayan,
-        "tamponda_veya_aciklanamayan": n_kabul - ciro_okunan,
+        "ciro_akisinin_okumadigi_kayit": n_ham - ciro_okunan,
         "en_dolu_bolum_bolu_ortalama": round(max(dagilim) / (n_ham / a.bolum), 4),
-        "stok_guncelleme_gecikme_ust_ms": maksimum_stok,
+        "stok_uyari_gecikme_ust_en_cok_ms": stok_gecikme.get("en_cok"),
+        "stok_uyari_gecikme_ust_p95_ms": stok_gecikme.get("p95"),
+        "stok_uyari_gecikme_ust_ortanca_ms": stok_gecikme.get("ortanca"),
+        "ciro_guncelleme_gecikme_ust_en_cok_ms": ciro_gecikme.get("en_cok"),
+        "stok_veri_yigini": stok_gecikme.get("yigin"),
         "stok_sorgusu_p99_ms": servis_p99_ms(lambda: stok_oku(stok, a.deney)),
         "magaza_ciro_sorgusu_p99_ms": servis_p99_ms(lambda: ciro_oku(ciro, a.deney, a.magaza)),
     }
@@ -135,11 +169,13 @@ def sonuc_ozeti(spark, a, stok, ciro):
         if deger is None:
             continue
         birim = ("ms" if ad.endswith("_ms") else "%" if ad.endswith("_yuzde") else "olay/s" if ad.endswith("olay_s")
-                 else "satır" if ad.endswith("_satir")
+                 else "satır" if ad.endswith("_satir") else "kayıt" if ad.endswith("_kayit")
+                 else "yığın" if ad.endswith("_yigini")
                  else "oran" if ad.startswith("en_dolu") else "olay")
         yaz(a.kanit / "olcumler.csv", "Z6" if ad.endswith("_p99_ms") else "Z8", ad, deger, birim, kosul,
             200 if ad.endswith("_p99_ms") else 1)
-    ozet = {**durum, "kusur_nedenleri": dict(kusurlar), "kafka_bolum_sayilari": dagilim,
+    ozet = {**durum, "watermark_atilan_operator_basina": operator_atilan,
+            "kusur_nedenleri": dict(kusurlar), "kafka_bolum_sayilari": dagilim,
             "saatlik_pencereler": pencereler, "uretici": aktarim}
     ozet_yolu = a.kanit / f"ozet-{a.deney}.json"
     ozet_yolu.write_text(json.dumps(ozet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

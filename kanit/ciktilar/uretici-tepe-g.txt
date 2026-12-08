@@ -1,0 +1,10 @@
+→ Kafka 'satislar-tepe-g' · acks=all · idempotent=açık
+→ Kafka 'satislar-tepe-g' konusuna saniyede ~1800 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  18.000 olay gönderildi
+  36.000 olay gönderildi
+  54.000 olay gönderildi
+  72.000 olay gönderildi
+  90.000 olay gönderildi
+  108.000 olay gönderildi
+✓ toplam 108.000 olay
+URETIM {"konu": "satislar-tepe-g", "uretilen": 108000, "uretilen_tekrar": 209, "onaylanan": 108209, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 1800, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 60.012}

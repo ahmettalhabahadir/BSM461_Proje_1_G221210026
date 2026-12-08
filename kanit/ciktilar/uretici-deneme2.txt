@@ -1,0 +1,8 @@
+→ Kafka 'satislar-deneme2' · acks=all · idempotent=açık
+→ Kafka 'satislar-deneme2' konusuna saniyede ~50 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+✓ toplam 2.000 olay
+URETIM {"konu": "satislar-deneme2", "uretilen": 2000, "uretilen_tekrar": 2, "onaylanan": 2002, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 50, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 40.006}

@@ -10,7 +10,7 @@ TZ = "Europe/Istanbul"
 ALANLAR = (
     "olay_zamani", "siparis_id", "magaza_id", "urun_id", "adet", "birim_fiyat", "tur",
 )
-GRUP = "B231210038"
+GRUP = "G221210026"
 HAM = "s3a://ham/satis/"
 BOYUT = "s3a://ham/boyut/satis/"
 BASLANGIC_STOK = "s3a://ham/satis_baslangic_stok.csv"
@@ -40,16 +40,22 @@ def calisma_kimligi(deger):
     return deger
 
 
-def akis_yollari(kimlik, depo=None):
+# Durumlu hızlı sorguların checkpoint'i yerel diskte (Docker volume): S3'te her yığında durum dosyası
+# commit'i kopyala+sil olduğu için yığın 6-10 s sürüyordu (kanit/akis/s3-checkpoint-denemesi.txt).
+DURUM_KOK = "file:///durum/satis-checkpoint"
+
+
+def akis_yollari(kimlik, depo=None, durum=DURUM_KOK):
     calisma_kimligi(kimlik)
     if depo:
         kok = depo.rstrip("/") + "/" + kimlik
-        return {isim: f"{kok}/{isim}" for isim in ("ham", "olay", "stok_checkpoint", "ciro_checkpoint")}
+        return {isim: f"{kok}/{isim}" for isim in ("ham", "olay", "ham_checkpoint", "stok_checkpoint", "ciro_checkpoint")}
     return {
         "ham": f"s3a://ham/satis-akis/{kimlik}/",
         "olay": f"s3a://tablolar/satis-akis/{kimlik}/",
-        "stok_checkpoint": f"s3a://islenmis/satis-checkpoint/{kimlik}/stok/",
-        "ciro_checkpoint": f"s3a://islenmis/satis-checkpoint/{kimlik}/ciro/",
+        "ham_checkpoint": f"s3a://islenmis/satis-checkpoint/{kimlik}/ham/",
+        "stok_checkpoint": f"{durum.rstrip('/')}/{kimlik}/stok/",
+        "ciro_checkpoint": f"{durum.rstrip('/')}/{kimlik}/ciro/",
     }
 
 

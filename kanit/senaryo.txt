@@ -1,11 +1,11 @@
-SENARYO KARTI · grup B231210038 · şablon satis
+SENARYO KARTI · grup G221210026 · şablon satis
 ────────────────────────────────────────────────────────────────
 Sistem             bir mağaza zinciri
 Ortalama hız       saniyede 900 satış/iade/stok olayı
-Tepe yük           en yoğun saatte ortalamanın 8 katı
-Uyarı süresi       akış sorusunun cevabı en geç 600 saniyede çıkmalı
-Geç veri           olayların %5'i en fazla 10 dakika geç gelir
-Kayıp sınırı       sayıma girmeyen (geç kalıp atılan): olayların en fazla %1'i
+Tepe yük           en yoğun saatte ortalamanın 2 katı
+Uyarı süresi       akış sorusunun cevabı en geç 5 saniyede çıkmalı
+Geç veri           olayların %1'i en fazla 30 dakika geç gelir
+Kayıp sınırı       sayıma girmeyen (geç kalıp atılan): olayların en fazla %0.1'i
 Saklama            ham veri 365 gün saklanır
 Servis sorgusu     p99 en fazla 2000 ms
 ────────────────────────────────────────────────────────────────

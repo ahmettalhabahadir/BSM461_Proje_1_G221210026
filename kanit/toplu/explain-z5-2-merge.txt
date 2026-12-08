@@ -1,0 +1,103 @@
+== Physical Plan ==
+* Sort (17)
++- Exchange (16)
+   +- * Project (15)
+      +- * HashAggregate (14)
+         +- * HashAggregate (13)
+            +- * Project (12)
+               +- * SortMergeJoin Inner (11)
+                  :- * Sort (6)
+                  :  +- Exchange (5)
+                  :     +- * Project (4)
+                  :        +- * Filter (3)
+                  :           +- * ColumnarToRow (2)
+                  :              +- Scan parquet  (1)
+                  +- * Sort (10)
+                     +- Exchange (9)
+                        +- * Filter (8)
+                           +- Scan csv  (7)
+
+
+(1) Scan parquet 
+Output [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PartitionFilters: [isnotnull(tarih#5991), (tarih#5991 >= 2026-11-24), (tarih#5991 <= 2026-12-07)]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,adet:int,tur:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+
+(3) Filter [codegen id : 1]
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+Condition : (tur#5990 IN (satis,iade) AND isnotnull(magaza_id#5986))
+
+(4) Project [codegen id : 1]
+Output [3]: [magaza_id#5986, adet#5988, tur#5990]
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, tarih#5991]
+
+(5) Exchange
+Input [3]: [magaza_id#5986, adet#5988, tur#5990]
+Arguments: hashpartitioning(magaza_id#5986, 8), ENSURE_REQUIREMENTS, [plan_id=4249]
+
+(6) Sort [codegen id : 2]
+Input [3]: [magaza_id#5986, adet#5988, tur#5990]
+Arguments: [magaza_id#5986 ASC NULLS FIRST], false, 0
+
+(7) Scan csv 
+Output [2]: [magaza_id#5978, sehir#5979]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/magazalar.csv]
+PushedFilters: [IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:int,sehir:string>
+
+(8) Filter [codegen id : 3]
+Input [2]: [magaza_id#5978, sehir#5979]
+Condition : isnotnull(magaza_id#5978)
+
+(9) Exchange
+Input [2]: [magaza_id#5978, sehir#5979]
+Arguments: hashpartitioning(magaza_id#5978, 8), ENSURE_REQUIREMENTS, [plan_id=4257]
+
+(10) Sort [codegen id : 4]
+Input [2]: [magaza_id#5978, sehir#5979]
+Arguments: [magaza_id#5978 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin [codegen id : 5]
+Left keys [1]: [magaza_id#5986]
+Right keys [1]: [magaza_id#5978]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 5]
+Output [4]: [magaza_id#5986, adet#5988, tur#5990, sehir#5979]
+Input [5]: [magaza_id#5986, adet#5988, tur#5990, magaza_id#5978, sehir#5979]
+
+(13) HashAggregate [codegen id : 5]
+Input [4]: [magaza_id#5986, adet#5988, tur#5990, sehir#5979]
+Keys [2]: [magaza_id#5986, sehir#5979]
+Functions [2]: [partial_sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END), partial_sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)]
+Aggregate Attributes [2]: [sum#7793L, sum#7794L]
+Results [4]: [magaza_id#5986, sehir#5979, sum#7795L, sum#7796L]
+
+(14) HashAggregate [codegen id : 5]
+Input [4]: [magaza_id#5986, sehir#5979, sum#7795L, sum#7796L]
+Keys [2]: [magaza_id#5986, sehir#5979]
+Functions [2]: [sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END), sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)]
+Aggregate Attributes [2]: [sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END)#7699L, sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)#7701L]
+Results [4]: [magaza_id#5986, sehir#5979, sum(CASE WHEN (tur#5990 = iade) THEN adet#5988 ELSE 0 END)#7699L AS iade_adedi#7700L, sum(CASE WHEN (tur#5990 = satis) THEN adet#5988 ELSE 0 END)#7701L AS satis_adedi#7702L]
+
+(15) Project [codegen id : 5]
+Output [5]: [magaza_id#5986, sehir#5979, iade_adedi#7700L, satis_adedi#7702L, CASE WHEN (satis_adedi#7702L > 0) THEN (cast(iade_adedi#7700L as double) / cast(satis_adedi#7702L as double)) END AS iade_orani#7707]
+Input [4]: [magaza_id#5986, sehir#5979, iade_adedi#7700L, satis_adedi#7702L]
+
+(16) Exchange
+Input [5]: [magaza_id#5986, sehir#5979, iade_adedi#7700L, satis_adedi#7702L, iade_orani#7707]
+Arguments: rangepartitioning(iade_orani#7707 DESC NULLS LAST, magaza_id#5986 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=4268]
+
+(17) Sort [codegen id : 6]
+Input [5]: [magaza_id#5986, sehir#5979, iade_adedi#7700L, satis_adedi#7702L, iade_orani#7707]
+Arguments: [iade_orani#7707 DESC NULLS LAST, magaza_id#5986 ASC NULLS FIRST], true, 0
+
+

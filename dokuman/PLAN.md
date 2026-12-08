@@ -1,6 +1,8 @@
 # BSM 461 — Uygulamanın rapor ve sunum eşleştirmesi
 
-Grup kodu B231210038. Şube 1. Şablon 2. Teslim 11 Aralık 2026 saat 23.59. Üç üyenin adı, numarası, onayı ve katkısı grup tarafından kapakta ve raporun son sayfasında tamamlanır.
+Grup kodu G221210026 (üyelerin en küçük öğrenci numarası). Şube 1. öğretim, A grubu. Şablon 2. Teslim 11 Aralık 2026 saat 23.59. Üyeler: Ahmet Talha Bahadır (B231210038), Mehmet Can Bayar (B231210042), Semih Alıcı (G221210026). Ad, numara, onay ve katkı `dokuman/uyeler.json` dosyasından kapağa ve raporun son sayfasına yazılır.
+
+Senaryo kartı (`kanit/senaryo.txt`): ortalama 900 olay/s, tepe 2× = 1.800 olay/s, uyarı ≤ 5 s, %1 geç olay ≤ 30 dk, kayıp ≤ %0,1, ham veri 365 gün, servis p99 ≤ 2.000 ms.
 
 ## Rapor başlıkları
 
@@ -9,14 +11,14 @@ Grup kodu B231210038. Şube 1. Şablon 2. Teslim 11 Aralık 2026 saat 23.59. Ü�
 | Kapak | Bölüm 5 | Grup kartı, açık GitHub bağlantısı, teslim commit’i, üyeler |
 | Özet | Bölüm 6 | İki akış ve iki toplu soru, sonuçlar tamamlanınca üç ölçülmüş bulgu |
 | Mimari | Z0 | README omurgası, ürün sürümleri, aşağıdaki garanti tablosu |
-| Ölçek | Z1 | 900 olay/s ortalama, 7.200 olay/s tepe, 365 gün. 3 milyon ham satırda ölçülen 154,24 bayt/olay ile 4,38 TB/yıl ham JSON, gzip Parquet oranı 0,0899 ile 0,39 TB/yıl. 10× ve 100× için 43,8 ve 437,8 TB/yıl JSON. |
+| Ölçek | Z1 | 900 olay/s ortalama, 1.800 olay/s tepe, 365 gün. 3 milyon ham satırda ölçülen 153,72 bayt/olay ile 4,36 TB/yıl ham JSON, gzip Parquet oranı 0,0902 ile 0,39 TB/yıl. 10× ve 100× için 43,6 ve 436 TB/yıl JSON. Tekilleştirme durumu 235 bayt/anahtar. |
 | Depolama | Z2, Z4, Z7 | JSON–Parquet, kodek karşılaştırması, S3 dosya sayısı ve sıralı tarihler, Delta geçmişi, kesinti deneyi |
 | Bölümleme | Z3 | Ürün, mağaza ve bileşik anahtar için ölçülen sıcak bölüm payı, tekrarların etkisi ve üretim tutarlılığı |
 | Toplu hat | Z5 | Fiziksel planlar, Spark UI, iki join stratejisinin üçer koşusu, iki sorgu |
-| Akış hattı | Z8 | Kafka bölüm sayısı, watermark, checkpoint, geç veri ve yeniden başlatma kanıtı |
+| Akış hattı | Z8 | Kafka bölüm sayısı, 1 s tetikli durumlu sorgular ve 5 s uyarı ölçümü, yerel ve S3 durum checkpoint'i, 12 ve 32 dk watermark, yeniden başlatma kanıtı |
 | Servis ve pano | Z6, Z9 | Kritik stok sorgusu ve mağaza/saat sorgusu, MongoDB indeksleri, her sorgunun 200 tekrar p99 ölçümü, pano görüntüsü |
 | Veri kalitesi | Z10 | Eksik alan, boş değer, geçersiz veri ve tekrar sayaçları, iki grafik, KVKK değerlendirmesi |
-| Kırılma | Z11 | Aşağıdaki üç aday, en az bir gerçek kesinti, belirtiler ve toparlanma zamanı |
+| Kırılma | Z11 | Aşağıdaki adaylar; çökme, Kafka kesintisi, yazma kesme, stres yükü ve S3 checkpoint'i gerçekten denendi |
 | YZ kullanım beyanı | Z12 | Codex ile planlama, Spark/Python/pano kodu ve ilk doküman taslakları. Claude Code ile teslim öncesi deneyler, ölçüm aracı düzeltmeleri, rapor grafikleri ve rapor/sunum metni. Grup, doğrulanan değişiklikleri ve kullanım kapsamını `dokuman/uyeler.json` içinde onaylar. |
 | Katkı beyanı | Bölüm 6 | Üç üyenin gerçekleştirdiği iş, doğrulama ve imza/onay |
 | Ekler | Bölüm 6–7 | Ortam doğrulaması, veri sözlüğü, uzun planlar ve ham deney çıktıları |
@@ -58,20 +60,14 @@ Kit sentetik mağaza, ürün ve sipariş kimliği üretir. Doğrudan kişisel al
 
 ## Sunum akışı
 
-1. **0–2 dk:** Doldurulmuş mimari ve veri akışı.
-2. **2–5 dk:** Bileşik Kafka anahtarı ve watermark/çıktı kararı. Ölçümleri sunun.
-3. **5–7 dk:** Pano, bir stok düşüşü, tekrar kaydının etkisiz kalması ve saatlik ciro.
-4. **7–9 dk:** Akış işinin `kill -9` ile çökertilmesi, Kafka kesintisi ve yarıda kesilen Delta/Parquet yazması.
-5. **9–10 dk:** Bulgu: Spark'ın watermark sayacı kaybı 5 kat az gösteriyor (175'e karşı 841 olay).
-6. **10–12 dk:** Sorular.
+1. **0–2 dk:** Doldurulmuş omurga şeması, senaryo kartı ve dört soru.
+2. **2–6 dk:** Üç karar ve ölçümü: bileşik Kafka anahtarı (2,04 → 1,05), 5 s için 1 s tetikli durumlu sorgular ve yerel durum checkpoint'i (S3'te 9,22 s, yerelde 0,86 s; tepe yükte uyarı ≤ 4,40 s), watermark 32 dk (12 dk'da %0,57 kayıp).
+3. **6–8 dk:** Pano ve canlı demo: aynı satış iki kez gönderilir, stok ve ciro değişmez.
+4. **8–10 dk:** Kırılma: `kill -9` sonrası tam bir kez sonuç, 50 s'lik Kafka kesintisi, yarıda kesilen Delta/Parquet yazması.
+5. **10–12 dk:** Sorular (ek slayt: biçim ve join ölçümleri).
 
-`BSM461_Proje_1_B231210038.pdf` ve `BSM461_Proje_1_B231210038_sunum.pdf` dosyaları `python dokuman/pdf_olustur.py` ile `dokuman/rapor/` kaynaklarından ve `dokuman/uyeler.json` bilgilerinden üretilir. Katkı beyanı ve YZ beyanı rapora eklenir.
+`BSM461_Proje_1_G221210026.pdf` ve `BSM461_Proje_1_G221210026_sunum.pdf` dosyaları `python dokuman/pdf_olustur.py` ile `dokuman/rapor/` kaynaklarından ve `dokuman/uyeler.json` bilgilerinden üretilir. Katkı beyanı ve YZ beyanı rapora eklenir.
 
-## Docker koşusunun doğruladığı sonuçlar
+## Ölçülen sonuçların yeri
 
-- **Toplu analiz.** 19 Kasım–2 Aralık dönemindeki 3.000.000 ham satırın 2.988.087’si geçerli ve tekildir. Ürün 1, 1.510.442 adetle ilk sıradadır. Mağaza 4, %4,55 ile en yüksek iade oranına sahiptir. Temiz JSON 422,27 MB, Gzip Parquet 37,97 MB yer kapladı. Gzip okuma süresi ortalama 0,348 s, Zstd 0,358 s. Fark küçük olduğu için Gzip tercihini dosya boyutu da destekler. [Toplu ölçümler](../kanit/rapor-docker/olcumler.csv)
-- **Spark planı.** Tarih filtresi bölümleri eler. Parquet okuyucusu satış filtresini uygular ve mağaza sayımında yalnızca `magaza_id`, `adet` ve `tur` sütunlarını okur. Toplama öncesindeki hash exchange aynı mağazanın ara toplamlarını birleştirir. Son range exchange mağaza sıralamasını sağlar. Broadcast planı küçük boyut tablosunu yayar. Sort-merge planı birleşim anahtarına göre iki girişi de yeniden bölümler ve sıralar. [Parquet sorgu planı](../kanit/rapor-docker/explain-parquet.txt)
-- **Bölümleme.** Aynı 10.000 olay gerçek Kafka’da sekiz bölüme yazıldı. En dolu bölüm / ortalama oranı ürün anahtarında 2,009, mağaza anahtarında 1,436, bileşik anahtarda 1,085 çıktı. 7.200 olay/s tepe yükünü bu dağılımla ölçeklersek en yoğun bölüm yaklaşık 976 olay/s alır. %70 kullanım hedefi için o bölümün en az 1.395 olay/s sürdürebilmesi gerekir. Bu değer tepe yükte ölçülecek kapasite hedefidir. [Kafka bölüm ölçümü](../kanit/kafka-bolum-olcumu.json)
-- **Canlı demo ve kesinti.** Dört Kafka kaydından üç tekil olay işlendi. Son stok 8 adet, mağaza 7 net cirosu 960 TL. Demo aynı checkpoint ile yeniden başladığında ciro ve tekil olay sayısı korundu. Ayrı yazma arızasında Delta sürüm 0 okundu ve 29.874 satır korundu. Çıplak Parquet klasörü aynı arızadan sonra okunamadı. [Demo ölçümü](../kanit/ilk-docker/ozet-demo.json) · [Kesinti kanıtı](../kanit/ilk-docker/delta-kesinti-ilk-docker.txt)
-- **Watermark.** 50 olay/s hızda, 60’ar saniye ve 10 dakika azami gecikmeyle iki koşu yapıldı. %5 geç veri koşusunda 2.995, %30 koşusunda 2.996 geçerli tekil olayın tamamı ciroda sayıldı. İki koşuda da watermark kaybı sıfır. Bu sonuç ölçülen yükü kapsar. [Geç veri ölçümleri](../kanit/akis-docker/olcumler.csv)
-- **Kafka kesintisi.** 10 saniyelik planlı bekleme dahil durdurma ve yeniden sağlıklı duruma gelme 34,79 saniye sürdü. Üreticide bağlantı hataları göründü. Yeniden bağlantıdan sonra Kafka 2.504 kaydı onayladı ve hepsi ham Delta’ya ulaştı. Dört geçersiz ve dört tekrar çıkarılınca 2.496 geçerli tekil olayın tamamı MongoDB ciro sayımına girdi. İlerleme günlüğünde bir bozuk satır tespit edildi ve eşzamanlı günlük yazımı için kilit eklendi. Teslim sayıları kaynak ve çıktı üzerinden karşılaştırıldı. [Kafka kesinti kaydı](../kanit/kirilma-deneyi-kesinti1.txt) · [Sayım](../kanit/akis-docker/ozet-kesinti1.json)
+Raporun bütün sayıları şu dosyalardadır: `kanit/olcumler.csv` (birleşik tablo), `kanit/toplu/` (toplu hat, biçim ve join, explain, Spark UI, Delta geçmişi), `kanit/atomik/` (yazma kesme), `kanit/akis/` (akış koşularının özetleri ve gecikme dağılımları), `kanit/kirilma-deneyi-*.txt`, `kanit/pano/`, `kanit/grafikler/`. Deney komutları `dokuman/DENEYLER.md` dosyasındadır.

@@ -1,0 +1,93 @@
+== Physical Plan ==
+TakeOrderedAndProject (15)
++- * HashAggregate (14)
+   +- * HashAggregate (13)
+      +- * Project (12)
+         +- * SortMergeJoin Inner (11)
+            :- * Sort (6)
+            :  +- Exchange (5)
+            :     +- * Project (4)
+            :        +- * Filter (3)
+            :           +- * ColumnarToRow (2)
+            :              +- Scan parquet  (1)
+            +- * Sort (10)
+               +- Exchange (9)
+                  +- * Filter (8)
+                     +- Scan csv  (7)
+
+
+(1) Scan parquet 
+Output [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PartitionFilters: [isnotnull(tarih#5991), (tarih#5991 >= 2026-11-24), (tarih#5991 <= 2026-12-07)]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,tur:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+
+(3) Filter [codegen id : 1]
+Input [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+Condition : ((isnotnull(tur#5990) AND (tur#5990 = satis)) AND isnotnull(urun_id#5987))
+
+(4) Project [codegen id : 1]
+Output [2]: [urun_id#5987, adet#5988]
+Input [4]: [urun_id#5987, adet#5988, tur#5990, tarih#5991]
+
+(5) Exchange
+Input [2]: [urun_id#5987, adet#5988]
+Arguments: hashpartitioning(urun_id#5987, 8), ENSURE_REQUIREMENTS, [plan_id=3362]
+
+(6) Sort [codegen id : 2]
+Input [2]: [urun_id#5987, adet#5988]
+Arguments: [urun_id#5987 ASC NULLS FIRST], false, 0
+
+(7) Scan csv 
+Output [3]: [urun_id#5970, kategori#5971, marka#5972]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string>
+
+(8) Filter [codegen id : 3]
+Input [3]: [urun_id#5970, kategori#5971, marka#5972]
+Condition : isnotnull(urun_id#5970)
+
+(9) Exchange
+Input [3]: [urun_id#5970, kategori#5971, marka#5972]
+Arguments: hashpartitioning(urun_id#5970, 8), ENSURE_REQUIREMENTS, [plan_id=3370]
+
+(10) Sort [codegen id : 4]
+Input [3]: [urun_id#5970, kategori#5971, marka#5972]
+Arguments: [urun_id#5970 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin [codegen id : 5]
+Left keys [1]: [urun_id#5987]
+Right keys [1]: [urun_id#5970]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 5]
+Output [4]: [urun_id#5987, adet#5988, kategori#5971, marka#5972]
+Input [5]: [urun_id#5987, adet#5988, urun_id#5970, kategori#5971, marka#5972]
+
+(13) HashAggregate [codegen id : 5]
+Input [4]: [urun_id#5987, adet#5988, kategori#5971, marka#5972]
+Keys [3]: [urun_id#5987, kategori#5971, marka#5972]
+Functions [1]: [partial_sum(adet#5988)]
+Aggregate Attributes [1]: [sum#6619L]
+Results [4]: [urun_id#5987, kategori#5971, marka#5972, sum#6620L]
+
+(14) HashAggregate [codegen id : 5]
+Input [4]: [urun_id#5987, kategori#5971, marka#5972, sum#6620L]
+Keys [3]: [urun_id#5987, kategori#5971, marka#5972]
+Functions [1]: [sum(adet#5988)]
+Aggregate Attributes [1]: [sum(adet#5988)#6499L]
+Results [4]: [urun_id#5987, kategori#5971, marka#5972, sum(adet#5988)#6499L AS satis_adedi#6500L]
+
+(15) TakeOrderedAndProject
+Input [4]: [urun_id#5987, kategori#5971, marka#5972, satis_adedi#6500L]
+Arguments: 10, [satis_adedi#6500L DESC NULLS LAST, urun_id#5987 ASC NULLS FIRST], [urun_id#5987, kategori#5971, marka#5972, satis_adedi#6500L]
+
+

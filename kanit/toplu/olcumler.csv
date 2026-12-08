@@ -1,0 +1,50 @@
+deney,olcut,deger,birim,kosul,tekrar
+Z10,bos_deger,3011,olay,"rapor, kaynak=s3a://ham/satis/",1
+Z10,gecerli_ham,2994076,olay,"rapor, kaynak=s3a://ham/satis/",1
+Z10,eksik_alan,2913,olay,"rapor, kaynak=s3a://ham/satis/",1
+Z10,tam_tekrar,5895,olay,"rapor, kaynak=s3a://ham/satis/",1
+Z1,ham_satir,3000000,olay,"rapor, kaynak=s3a://ham/satis/",1
+Z1,ham_boyut,461160365,bayt,"rapor, kaynak=s3a://ham/satis/",1
+Z1,satir_boyutu_ortalama,153.7201,bayt/olay,"rapor, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosyasi,14,dosya,"rapor, kaynak=s3a://ham/satis/",1
+Z4,parquet_dosya_ortalamasi,2710776.36,bayt,"rapor, kaynak=s3a://ham/satis/",1
+Z2,dosya_adedi,14,dosya,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,dosya_boyutu,420935608,bayt,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,2.1135,s,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,1.6293,s,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",2
+Z2,sorgu_suresi,1.3538,s,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,ortalama_sure,1.6989,s,"rapor, json, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,dosya_adedi,14,dosya,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,dosya_boyutu,52069397,bayt,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.6245,s,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.3825,s,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",2
+Z2,sorgu_suresi,0.3341,s,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,ortalama_sure,0.4471,s,"rapor, snappy, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,dosya_adedi,14,dosya,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,dosya_boyutu,38936920,bayt,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.3106,s,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.3028,s,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",2
+Z2,sorgu_suresi,0.3461,s,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,ortalama_sure,0.3198,s,"rapor, zstd, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,dosya_adedi,14,dosya,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,dosya_boyutu,37950869,bayt,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.3305,s,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",1
+Z2,sorgu_suresi,0.3233,s,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",2
+Z2,sorgu_suresi,0.2873,s,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z2,ortalama_sure,0.3137,s,"rapor, gzip, temize alınmış aynı kayıtlar, 2026-11-24–2026-12-07",3
+Z5,sorgu_suresi,1.0129,s,"rapor, soru 1, MERGE, 2988181 olay",1
+Z5,sorgu_suresi,0.8604,s,"rapor, soru 1, MERGE, 2988181 olay",2
+Z5,sorgu_suresi,0.7361,s,"rapor, soru 1, MERGE, 2988181 olay",3
+Z5,ortalama_sure,0.8698,s,"rapor, soru 1, MERGE, 2988181 olay",3
+Z5,sorgu_suresi,0.4711,s,"rapor, soru 1, BROADCAST, 2988181 olay",1
+Z5,sorgu_suresi,0.451,s,"rapor, soru 1, BROADCAST, 2988181 olay",2
+Z5,sorgu_suresi,0.4554,s,"rapor, soru 1, BROADCAST, 2988181 olay",3
+Z5,ortalama_sure,0.4592,s,"rapor, soru 1, BROADCAST, 2988181 olay",3
+Z5,sorgu_suresi,1.547,s,"rapor, soru 2, MERGE, 2988181 olay",1
+Z5,sorgu_suresi,1.0132,s,"rapor, soru 2, MERGE, 2988181 olay",2
+Z5,sorgu_suresi,0.9352,s,"rapor, soru 2, MERGE, 2988181 olay",3
+Z5,ortalama_sure,1.1651,s,"rapor, soru 2, MERGE, 2988181 olay",3
+Z5,sorgu_suresi,0.4715,s,"rapor, soru 2, BROADCAST, 2988181 olay",1
+Z5,sorgu_suresi,0.4327,s,"rapor, soru 2, BROADCAST, 2988181 olay",2
+Z5,sorgu_suresi,0.4196,s,"rapor, soru 2, BROADCAST, 2988181 olay",3
+Z5,ortalama_sure,0.4413,s,"rapor, soru 2, BROADCAST, 2988181 olay",3

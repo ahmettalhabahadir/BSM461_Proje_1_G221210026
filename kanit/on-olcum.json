@@ -1,67 +1,67 @@
 {
   "yontem": "Kit üreticisi, bellek içi UTF-8 JSON örneği ve CRC32 simülasyonu",
-  "grup": "B231210038",
+  "grup": "G221210026",
   "ornek_olay": 10000,
-  "ortalama_bayt": 153.2474,
+  "ortalama_bayt": 152.7248,
   "kusur_sayilari": {
-    "tekrar": 19,
-    "eksik_alan": 9,
-    "bos_deger": 6
+    "bos_deger": 10,
+    "eksik_alan": 8,
+    "tekrar": 19
   },
   "kafka_on_simulasyon": {
     "urun": {
       "bolum_sayilari": [
-        994,
-        667,
-        808,
-        1448,
-        827,
-        1766,
-        954,
-        2521
+        1043,
+        658,
+        779,
+        1418,
+        785,
+        1763,
+        966,
+        2570
       ],
-      "en_dolu_bolum_bolu_ortalama": 2.0198
+      "en_dolu_bolum_bolu_ortalama": 2.0597
     },
     "magaza": {
       "bolum_sayilari": [
-        1795,
-        332,
-        1760,
-        1859,
-        1383,
-        1410,
-        750,
-        696
+        735,
+        1112,
+        1763,
+        2117,
+        670,
+        1411,
+        1101,
+        1073
       ],
-      "en_dolu_bolum_bolu_ortalama": 1.4894
+      "en_dolu_bolum_bolu_ortalama": 1.6967
     },
     "magaza-urun": {
       "bolum_sayilari": [
-        1151,
-        1357,
-        1115,
-        1253,
-        1307,
-        1327,
-        1273,
-        1202
+        1258,
+        1246,
+        1199,
+        1292,
+        1326,
+        1187,
+        1347,
+        1127
       ],
-      "en_dolu_bolum_bolu_ortalama": 1.0872
+      "en_dolu_bolum_bolu_ortalama": 1.0795
     }
   },
   "senaryo": {
     "hiz": 900,
-    "tepe_carpan": 8,
-    "uyari_suresi_s": 600,
-    "gec_orani": 0.05,
-    "gec_en_fazla_dk": 10,
-    "kayip_siniri": 0.01,
+    "tepe_carpan": 2,
+    "uyari_suresi_s": 5,
+    "gec_orani": 0.01,
+    "gec_en_fazla_dk": 30,
+    "kayip_siniri": 0.001,
     "saklama_gun": 365,
     "servis_ms": 2000,
     "gunluk_olay": 77760000,
-    "tepe_olay_sn": 7200,
-    "saklama_tb_1000_tabanli": 4.349529,
-    "saklama_tb_10x": 43.49529,
-    "saklama_tb_100x": 434.952901
+    "tepe_olay_sn": 1800,
+    "saklama_tb_1000_tabanli": 4.334696,
+    "saklama_tb_10x": 43.346964,
+    "saklama_tb_100x": 433.469636
   }
 }

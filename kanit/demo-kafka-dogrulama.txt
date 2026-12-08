@@ -1,5 +1,4 @@
-%4|1796308557.531|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
-2 · satis · stok 3 · 97000 kuruş · 1 tekil olay
-2 · satis · stok 3 · 97000 kuruş · 1 tekil olay
-3 · iade · stok 4 · 96000 kuruş · 2 tekil olay
-4 · stok_girisi · stok 8 · 96000 kuruş · 3 tekil olay
+2 · satis · stok 8 · 122000 kuruş · 1 tekil olay
+2 · satis · stok 8 · 122000 kuruş · 1 tekil olay
+3 · iade · stok 9 · 121000 kuruş · 2 tekil olay
+4 · stok_girisi · stok 13 · 121000 kuruş · 3 tekil olay

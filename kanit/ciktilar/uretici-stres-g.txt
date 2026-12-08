@@ -1,0 +1,7 @@
+→ Kafka 'satislar-stres-g' · acks=all · idempotent=açık
+→ Kafka 'satislar-stres-g' konusuna saniyede ~7200 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  72.000 olay gönderildi
+  144.000 olay gönderildi
+  216.000 olay gönderildi
+✓ toplam 216.000 olay
+URETIM {"konu": "satislar-stres-g", "uretilen": 216000, "uretilen_tekrar": 439, "onaylanan": 216439, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 7200, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 30.018}
