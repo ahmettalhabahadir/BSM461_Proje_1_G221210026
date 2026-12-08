@@ -10,7 +10,9 @@ from pyspark.sql import functions as F
 
 from olcum import yaz
 from pano.depo import baglan, ciro_oku, koleksiyonlar, stok_oku
-from satis_ortak import ROOT, akis_yollari, calisma_kimligi, olaylari_coz, saatlik_ciro, spark_oturumu
+from satis_ortak import (
+    BASLANGIC_STOK, ROOT, akis_yollari, calisma_kimligi, hareketler, olaylari_coz, saatlik_ciro, spark_oturumu,
+)
 
 
 def uretim_sonucu(yol):
@@ -159,6 +161,19 @@ def denetle(kabul, panodaki_pencereler, stok, a):
                for r in panodaki_pencereler}
     if beklenen != gorulen:
         raise AssertionError("MongoDB ciro pencereleri Delta olaylarından hesaplanan referansla eşleşmedi.")
+    # Stok: başlangıç stoğu + Delta'daki tekil olayların net hareketi, MongoDB'deki mutlak değere eşit olmalı.
+    taban = (kabul.sparkSession.read.schema("urun_id INT, baslangic_stok LONG").option("header", True)
+             .csv(a.baslangic_stok))
+    hesap = {
+        r.urun_id: r.stok for r in hareketler(kabul).groupBy("urun_id").agg(F.sum("stok_farki").alias("fark"))
+        .join(taban, "urun_id").select("urun_id", (F.col("baslangic_stok") + F.col("fark")).alias("stok")).collect()
+    }
+    depoda = {s["urun_id"]: s["stok"] for s in stok.find({"deney": a.deney, "urun_id": {"$in": list(hesap)}})}
+    if hesap != depoda:
+        farkli = sorted(k for k in hesap if hesap[k] != depoda.get(k))[:5]
+        raise AssertionError(f"MongoDB stokları Delta olaylarından hesaplananla eşleşmedi: ürün {farkli}")
+    print(f"DENETİM: {len(gorulen)} ciro penceresi ve {len(hesap)} ürün stoku Delta'daki tekil olaylarla birebir eşleşti.",
+          flush=True)
 
 
 def main():
@@ -171,6 +186,7 @@ def main():
     ap.add_argument("--kanit", type=Path, default=ROOT / "kanit")
     ap.add_argument("--uretim", type=Path)
     ap.add_argument("--ilerleme", type=Path)
+    ap.add_argument("--baslangic-stok", default=BASLANGIC_STOK)
     ap.add_argument("--dogrula", action="store_true", help="Geç kayıp beklenmeyen deneyde ciroyu referansla doğrula")
     ap.add_argument("--referans", type=calisma_kimligi, help="Aynı olaylarla kesintisiz çalıştırma kimliği")
     a = ap.parse_args()
