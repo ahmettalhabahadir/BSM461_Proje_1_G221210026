@@ -35,7 +35,7 @@ def watermark():
     with open(KANIT / "akis" / "gecikme-wm12g.csv", encoding="utf-8", newline="") as f:
         dagilim = {int(r["gecikme_dakika_alt"]): int(r["olay"]) for r in csv.DictReader(f)}
     ozet = {d: json.loads((KANIT / "akis" / f"ozet-{d}.json").read_text(encoding="utf-8")) for d in ("wm12g", "wm32")}
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", width_ratios=(2.2, 1))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", width_ratios=(1.7, 1))
     dakika = [d for d in sorted(dagilim) if d >= 1]
     a1.bar(dakika, [dagilim[d] for d in dakika], .8, align="edge",
            color=[VURGU if d >= 12 else ACIK for d in dakika])
@@ -47,17 +47,23 @@ def watermark():
     gec12 = sum(dagilim[d] for d in dakika if d >= 12)
     eksen(a1, f"Geç olayların gecikmesi ({sayi(gec)} olay ≥ 1 dk; {sayi(gec12)} olay ≥ 12 dk)",
           "Gecikme (Kafka zamanı − olay zamanı), dakika", "Olay")
-    kayip = [ozet[d]["watermark_kayip_yuzde"] for d in ("wm12g", "wm32")]
-    a2.bar(["12 dk", "32 dk"], kayip, color=[VURGU, KOYU], width=.55)
-    for i, (d, k) in enumerate(zip(("wm12g", "wm32"), kayip)):
-        etiket = f"%{k:.2f}".replace(".", ",") + f"\n({sayi(ozet[d]['watermark_nedeniyle_sayilmayan_olay'])} olay)"
-        a2.text(i, k, etiket,
-                ha="center", va="bottom", fontsize=9)
+    for d in ("gec30w12-g", "gec30-g"):
+        ozet[d] = json.loads((KANIT / "akis" / f"ozet-{d}.json").read_text(encoding="utf-8"))
+    for j, (_, (d12, d32)) in enumerate((("%1 geç (kart)", ("wm12g", "wm32")),
+                                             ("%30 geç", ("gec30w12-g", "gec30-g")))):
+        for i, (d, renk) in enumerate(((d12, VURGU), (d32, KOYU))):
+            k = ozet[d]["watermark_kayip_yuzde"]
+            x = j + (i - .5) * .36
+            a2.bar(x, k, .36, color=renk, label=("watermark 12 dk", "watermark 32 dk")[i] if j == 0 else None)
+            a2.text(x, k + .3, f"%{k:.2f}".replace(".", ",") + f"\n{sayi(ozet[d]['watermark_nedeniyle_sayilmayan_olay'])}",
+                    ha="center", va="bottom", fontsize=8.5)
     a2.axhline(0.1, color="black", lw=1, ls="--")
-    a2.text(1.3, 0.11, "kart sınırı %0,1", ha="right", fontsize=9)
-    a2.set_ylim(0, max(kayip) * 1.35)
-    eksen(a2, "Ciroda sayılmayan olay", "Watermark", "%")
-    fig.suptitle(f"Aynı yük, senaryo kartı koşulu (%1 geç, en fazla 30 dk), {sayi(ozet['wm32']['gecerli_tekil_olay'])} tekil olay")
+    a2.text(.5, .6, "kart sınırı %0,1", ha="center", fontsize=8.5)
+    a2.set_xticks([0, 1], ["%1 geç (kart)", "%30 geç"])
+    a2.set_ylim(0, 23)
+    a2.legend(frameon=False, fontsize=8.5, loc="upper left")
+    eksen(a2, "Ciroda sayılmayan olay (≤ 30 dk gecikme)", "", "%")
+    fig.suptitle("Aynı yük ve süre (200 olay/s, 180 s); solda kart koşulundaki geç olayların gecikmesi")
     kaydet(fig, "grafik-watermark.png")
 
 
@@ -71,8 +77,9 @@ def yigin_sureleri(deney, sorgu="satis-stok"):
 
 
 def uyari():
-    kosular = (("wm32", "200 olay/s"), ("tepe-g", "1.800 olay/s\n(kartın tepesi)"), ("stres-g", "7.200 olay/s\n(tepenin 4 katı)"))
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), layout="constrained", width_ratios=(1.6, 1))
+    kosular = (("wm32", "200 olay/s"), ("tepe-g", "1.800 olay/s\n1. koşu"), ("uctan3-g", "1.800 olay/s\ntekrar"),
+               ("stres-g", "7.200 olay/s"))
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13, 4.3), layout="constrained", width_ratios=(1.7, 1, 1))
     for i, (deney, ad) in enumerate(kosular):
         o = json.loads((KANIT / "akis" / f"ozet-{deney}.json").read_text(encoding="utf-8"))
         degerler = [o[f"stok_uyari_gecikme_ust_{k}_ms"] / 1000 for k in ("ortanca", "p95", "en_cok")]
@@ -80,18 +87,30 @@ def uyari():
             a1.bar(i + (j - 1) * .26, d, .26, color=renk, label=("ortanca", "p95", "en çok")[j] if i == 0 else None)
             a1.text(i + (j - 1) * .26, d, f"{d:.1f}".replace(".", ","), ha="center", va="bottom", fontsize=8)
     a1.axhline(5, color=VURGU, lw=1.2, ls="--")
-    a1.text(2.45, 5.15, "kart: 5 s", ha="right", color=VURGU, fontsize=9)
-    a1.set_xticks(range(3), [k[1] for k in kosular])
-    eksen(a1, "Stok uyarısı: olay Kafka'da → MongoDB'de (üst sınır)", "", "Saniye")
+    a1.text(3.45, 5.15, "kart: 5 s", ha="right", color=VURGU, fontsize=9)
+    a1.set_xticks(range(len(kosular)), [k[1] for k in kosular])
+    eksen(a1, "Stok yığını üst sınırı: Kafka → MongoDB", "", "Saniye")
     a1.legend(frameon=False, loc="upper left")
+    u = json.loads((KANIT / "akis" / "uctan-uca-uctan3-g.json").read_text(encoding="utf-8"))
+    for i, (tur, renk) in enumerate((("stok", KOYU), ("ciro", ACIK))):
+        sure = [r["sure_s"] for r in u["olcumler"] if r["tur"] == tur]
+        a2.scatter([i + (k % 5 - 2) * .06 for k in range(len(sure))], sure, color=renk, s=22, zorder=3)
+        a2.text(i, max(sure) + .15, f"en çok {max(sure):.2f} s".replace(".", ","), ha="center", fontsize=8.5)
+    a2.axhline(5, color=VURGU, lw=1.2, ls="--")
+    a2.axhline(4, color=VURGU, lw=.8, ls=":")
+    a2.text(1.45, 4.05, "5 s − 1 s pano yenilemesi", ha="right", color=VURGU, fontsize=8)
+    a2.set_xticks([0, 1], ["stok uyarısı", "ciro"])
+    a2.set_xlim(-.5, 1.5)
+    a2.set_ylim(0, 6)
+    eksen(a2, f"Uçtan uca, 1.800 olay/s ({len(u['olcumler']) // 2}+{len(u['olcumler']) // 2} deneme)",
+          "Kafka'ya yazıldı → pano API'sinde göründü", "Saniye")
     s3, yerel = yigin_sureleri("deneme2"), yigin_sureleri("deneme3")
-    a2.bar(["S3 (s3a://)", "yerel disk\n(Docker volume)"], [s3[len(s3) // 2], yerel[len(yerel) // 2]],
-           color=[VURGU, KOYU], width=.55)
+    a3.bar(["S3 (s3a://)", "yerel disk"], [s3[len(s3) // 2], yerel[len(yerel) // 2]], color=[VURGU, KOYU], width=.55)
     for i, x in enumerate((s3, yerel)):
-        a2.text(i, x[len(x) // 2], f"ortanca {x[len(x) // 2]:.2f} s\nen çok {x[-1]:.2f} s".replace(".", ","),
-                ha="center", va="bottom", fontsize=9)
-    a2.set_ylim(0, s3[len(s3) // 2] * 1.35)
-    eksen(a2, "Stok yığını süresi, durum checkpoint'i nerede?", "50 olay/s, 1 s tetik", "Saniye")
+        a3.text(i, x[len(x) // 2], f"ortanca {x[len(x) // 2]:.2f} s\nen çok {x[-1]:.2f} s".replace(".", ","),
+                ha="center", va="bottom", fontsize=8.5)
+    a3.set_ylim(0, s3[len(s3) // 2] * 1.35)
+    eksen(a3, "Durum checkpoint'i nerede?", "stok yığını, 50 olay/s, 1 s tetik", "Saniye")
     kaydet(fig, "grafik-uyari.png")
 
 

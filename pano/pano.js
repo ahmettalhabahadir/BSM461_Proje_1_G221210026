@@ -78,4 +78,4 @@ sec("filtre").addEventListener("submit", (e) => {
   guncelle();
 });
 guncelle();
-setInterval(guncelle, 10000);
+setInterval(guncelle, 1000);   // 5 s uyarı bütçesi: ekranda görünme = API'de görünme + en fazla 1 s

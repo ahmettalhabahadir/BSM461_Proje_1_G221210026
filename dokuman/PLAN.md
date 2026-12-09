@@ -61,7 +61,7 @@ Kit sentetik mağaza, ürün ve sipariş kimliği üretir. Doğrudan kişisel al
 ## Sunum akışı
 
 1. **0–2 dk:** Doldurulmuş omurga şeması, senaryo kartı ve dört soru.
-2. **2–6 dk:** Üç karar ve ölçümü: bileşik Kafka anahtarı (2,04 → 1,05), 5 s için 1 s tetikli durumlu sorgular ve yerel durum checkpoint'i (S3'te 9,22 s, yerelde 0,86 s; tepe yükte uyarı ≤ 4,40 s), watermark 32 dk (12 dk'da %0,57 kayıp).
+2. **2–6 dk:** Üç karar ve ölçümü: bileşik Kafka anahtarı (2,04 → 1,05), 5 s için 1 s tetikli durumlu sorgular ve yerel durum checkpoint'i (S3'te 9,22 s, yerelde 0,86 s; tepe yükte uçtan uca uyarı ≤ 4,90 s, sınırda), watermark 32 dk (12 dk'da %1 geç veride %0,57, %30'da %18,16 kayıp).
 3. **6–8 dk:** Pano ve canlı demo: aynı satış iki kez gönderilir, stok ve ciro değişmez.
 4. **8–10 dk:** Kırılma: `kill -9` sonrası tam bir kez sonuç, 50 s'lik Kafka kesintisi, yarıda kesilen Delta/Parquet yazması.
 5. **10–12 dk:** Sorular (ek slayt: biçim ve join ölçümleri).

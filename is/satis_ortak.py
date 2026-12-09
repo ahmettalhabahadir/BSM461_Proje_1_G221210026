@@ -30,8 +30,11 @@ SEMA = T.StructType([
 ])
 
 
-def spark_oturumu(ad):
-    return SparkSession.builder.appName(ad).config("spark.sql.session.timeZone", "UTC").getOrCreate()
+def spark_oturumu(ad, ayarlar=None):
+    kurucu = SparkSession.builder.appName(ad).config("spark.sql.session.timeZone", "UTC")
+    for anahtar, deger in (ayarlar or {}).items():
+        kurucu = kurucu.config(anahtar, deger)
+    return kurucu.getOrCreate()
 
 
 def calisma_kimligi(deger):

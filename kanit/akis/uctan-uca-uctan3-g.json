@@ -1,0 +1,291 @@
+{
+  "deney": "uctan3-g",
+  "olcum": "Kafka LogAppendTime → GET /api/pano (100 ms yoklama)",
+  "isaretli_olay": 30,
+  "olcumler": [
+    {
+      "tur": "stok",
+      "sira": 0,
+      "magaza_id": 1,
+      "urun_id": 451,
+      "kafka_ms": 1796851062570,
+      "pano_api_ms": 1796851067469,
+      "sure_s": 4.899
+    },
+    {
+      "tur": "ciro",
+      "sira": 0,
+      "magaza_id": 1,
+      "urun_id": 1,
+      "kafka_ms": 1796851067476,
+      "pano_api_ms": 1796851069812,
+      "sure_s": 2.336
+    },
+    {
+      "tur": "stok",
+      "sira": 1,
+      "magaza_id": 2,
+      "urun_id": 452,
+      "kafka_ms": 1796851070316,
+      "pano_api_ms": 1796851074194,
+      "sure_s": 3.878
+    },
+    {
+      "tur": "ciro",
+      "sira": 1,
+      "magaza_id": 2,
+      "urun_id": 1,
+      "kafka_ms": 1796851074202,
+      "pano_api_ms": 1796851076769,
+      "sure_s": 2.567
+    },
+    {
+      "tur": "stok",
+      "sira": 2,
+      "magaza_id": 3,
+      "urun_id": 453,
+      "kafka_ms": 1796851077270,
+      "pano_api_ms": 1796851080478,
+      "sure_s": 3.208
+    },
+    {
+      "tur": "ciro",
+      "sira": 2,
+      "magaza_id": 3,
+      "urun_id": 1,
+      "kafka_ms": 1796851080487,
+      "pano_api_ms": 1796851082707,
+      "sure_s": 2.22
+    },
+    {
+      "tur": "stok",
+      "sira": 3,
+      "magaza_id": 4,
+      "urun_id": 454,
+      "kafka_ms": 1796851083207,
+      "pano_api_ms": 1796851085783,
+      "sure_s": 2.576
+    },
+    {
+      "tur": "ciro",
+      "sira": 3,
+      "magaza_id": 4,
+      "urun_id": 1,
+      "kafka_ms": 1796851085798,
+      "pano_api_ms": 1796851088958,
+      "sure_s": 3.16
+    },
+    {
+      "tur": "stok",
+      "sira": 4,
+      "magaza_id": 5,
+      "urun_id": 455,
+      "kafka_ms": 1796851089460,
+      "pano_api_ms": 1796851091926,
+      "sure_s": 2.466
+    },
+    {
+      "tur": "ciro",
+      "sira": 4,
+      "magaza_id": 5,
+      "urun_id": 1,
+      "kafka_ms": 1796851091934,
+      "pano_api_ms": 1796851095210,
+      "sure_s": 3.276
+    },
+    {
+      "tur": "stok",
+      "sira": 5,
+      "magaza_id": 6,
+      "urun_id": 456,
+      "kafka_ms": 1796851095711,
+      "pano_api_ms": 1796851097813,
+      "sure_s": 2.102
+    },
+    {
+      "tur": "ciro",
+      "sira": 5,
+      "magaza_id": 6,
+      "urun_id": 1,
+      "kafka_ms": 1796851097821,
+      "pano_api_ms": 1796851100979,
+      "sure_s": 3.158
+    },
+    {
+      "tur": "stok",
+      "sira": 6,
+      "magaza_id": 7,
+      "urun_id": 457,
+      "kafka_ms": 1796851101484,
+      "pano_api_ms": 1796851103867,
+      "sure_s": 2.383
+    },
+    {
+      "tur": "ciro",
+      "sira": 6,
+      "magaza_id": 7,
+      "urun_id": 1,
+      "kafka_ms": 1796851103878,
+      "pano_api_ms": 1796851106797,
+      "sure_s": 2.919
+    },
+    {
+      "tur": "stok",
+      "sira": 7,
+      "magaza_id": 8,
+      "urun_id": 458,
+      "kafka_ms": 1796851107301,
+      "pano_api_ms": 1796851110690,
+      "sure_s": 3.389
+    },
+    {
+      "tur": "ciro",
+      "sira": 7,
+      "magaza_id": 8,
+      "urun_id": 1,
+      "kafka_ms": 1796851110698,
+      "pano_api_ms": 1796851113965,
+      "sure_s": 3.267
+    },
+    {
+      "tur": "stok",
+      "sira": 8,
+      "magaza_id": 9,
+      "urun_id": 459,
+      "kafka_ms": 1796851114466,
+      "pano_api_ms": 1796851118294,
+      "sure_s": 3.828
+    },
+    {
+      "tur": "ciro",
+      "sira": 8,
+      "magaza_id": 9,
+      "urun_id": 1,
+      "kafka_ms": 1796851118300,
+      "pano_api_ms": 1796851120697,
+      "sure_s": 2.397
+    },
+    {
+      "tur": "stok",
+      "sira": 9,
+      "magaza_id": 10,
+      "urun_id": 460,
+      "kafka_ms": 1796851121201,
+      "pano_api_ms": 1796851125663,
+      "sure_s": 4.462
+    },
+    {
+      "tur": "ciro",
+      "sira": 9,
+      "magaza_id": 10,
+      "urun_id": 1,
+      "kafka_ms": 1796851125670,
+      "pano_api_ms": 1796851127352,
+      "sure_s": 1.682
+    },
+    {
+      "tur": "stok",
+      "sira": 10,
+      "magaza_id": 11,
+      "urun_id": 461,
+      "kafka_ms": 1796851127852,
+      "pano_api_ms": 1796851131013,
+      "sure_s": 3.161
+    },
+    {
+      "tur": "ciro",
+      "sira": 10,
+      "magaza_id": 11,
+      "urun_id": 1,
+      "kafka_ms": 1796851131020,
+      "pano_api_ms": 1796851132674,
+      "sure_s": 1.654
+    },
+    {
+      "tur": "stok",
+      "sira": 11,
+      "magaza_id": 12,
+      "urun_id": 462,
+      "kafka_ms": 1796851133180,
+      "pano_api_ms": 1796851137354,
+      "sure_s": 4.174
+    },
+    {
+      "tur": "ciro",
+      "sira": 11,
+      "magaza_id": 12,
+      "urun_id": 1,
+      "kafka_ms": 1796851137361,
+      "pano_api_ms": 1796851139457,
+      "sure_s": 2.096
+    },
+    {
+      "tur": "stok",
+      "sira": 12,
+      "magaza_id": 13,
+      "urun_id": 463,
+      "kafka_ms": 1796851139958,
+      "pano_api_ms": 1796851143976,
+      "sure_s": 4.018
+    },
+    {
+      "tur": "ciro",
+      "sira": 12,
+      "magaza_id": 13,
+      "urun_id": 1,
+      "kafka_ms": 1796851143981,
+      "pano_api_ms": 1796851146727,
+      "sure_s": 2.746
+    },
+    {
+      "tur": "stok",
+      "sira": 13,
+      "magaza_id": 14,
+      "urun_id": 464,
+      "kafka_ms": 1796851147228,
+      "pano_api_ms": 1796851149375,
+      "sure_s": 2.147
+    },
+    {
+      "tur": "ciro",
+      "sira": 13,
+      "magaza_id": 14,
+      "urun_id": 1,
+      "kafka_ms": 1796851149381,
+      "pano_api_ms": 1796851152796,
+      "sure_s": 3.415
+    },
+    {
+      "tur": "stok",
+      "sira": 14,
+      "magaza_id": 15,
+      "urun_id": 465,
+      "kafka_ms": 1796851153297,
+      "pano_api_ms": 1796851155715,
+      "sure_s": 2.418
+    },
+    {
+      "tur": "ciro",
+      "sira": 14,
+      "magaza_id": 15,
+      "urun_id": 1,
+      "kafka_ms": 1796851155721,
+      "pano_api_ms": 1796851157131,
+      "sure_s": 1.41
+    }
+  ],
+  "stok": {
+    "olcum": 15,
+    "gorunmeyen": 0,
+    "ortanca_s": 3.208,
+    "p95_s": 4.899,
+    "en_cok_s": 4.899
+  },
+  "ciro": {
+    "olcum": 15,
+    "gorunmeyen": 0,
+    "ortanca_s": 2.567,
+    "p95_s": 3.415,
+    "en_cok_s": 3.415
+  }
+}

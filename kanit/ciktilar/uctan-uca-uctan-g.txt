@@ -1,0 +1,6 @@
+stok 0: görünmedi s
+ciro 0: görünmedi s
+stok 1: görünmedi s
+ciro 1: görünmedi s
+stok 2: görünmedi s
+ciro 2: görünmedi s

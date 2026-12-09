@@ -36,7 +36,7 @@ Bir terminalde akışı başlatın ve `Akış hazır` mesajını bekleyin. Aynı
 docker compose exec spark spark-submit is/akis_satis.py --deney demo
 ```
 
-İkinci terminalde üreticiyi çalıştırın. Pano [localhost:8050](http://localhost:8050/?deney=demo) adresinden açılır ve her 10 saniyede yeniden okur. Çalıştırma kimliği ile mağaza seçilebilir.
+İkinci terminalde üreticiyi çalıştırın. Pano [localhost:8050](http://localhost:8050/?deney=demo) adresinden açılır ve her saniye yeniden okur. Çalıştırma kimliği ile mağaza seçilebilir.
 
 ```powershell
 docker compose exec -T araclar python araclar/uretici.py --grup G221210026 --sablon satis --konu satislar-demo --satis-anahtari magaza-urun --hiz 50 --sure 120
@@ -76,8 +76,8 @@ Tam deney günlüğü [DENEYLER.md](dokuman/DENEYLER.md) dosyasındadır. Z0–Z
 Bütün ölçümler [birleşik ölçüm tablosunda](kanit/olcumler.csv) toplanmıştır. Ana sonuçlar (grup kartı G221210026):
 
 - **Toplu hat:** 24 Kasım–7 Aralık aralığındaki 3.000.000 ham satırdan 2.988.181 temiz ve tekil olay kaldı (2.913 eksik alan, 3.011 boş değer, 5.895 tekrar). Olay başına 153,72 bayt → 4,36 TB/yıl JSON, gzip Parquet ile 0,39 TB/yıl. Aynı sorgu JSON'da 1,699 s, gzip Parquet'te 0,314 s. Broadcast join sort-merge'den 1,89 ve 2,64 kat hızlı. [Toplu kanıtlar](kanit/toplu/)
-- **5 s uyarı:** Stok uyarısının gecikme üst sınırı kartın tepesinde (1.800 olay/s) en çok 4,40 s; 7.200 olay/s'de 8,13 s ile sınırı aşıyor. Durum checkpoint'i S3'teyken stok yığını ortanca 9,22 s, yerel diskte 0,86 s. [Akış özetleri](kanit/akis/)
-- **Watermark:** Kart koşulunda (%1 geç, ≤ 30 dk) 12 dk watermark 35.929 tekil olaydan 206'sını (%0,57) ciroya almadı; 32 dk kaybı sıfırladı.
+- **5 s uyarı:** Kartın tepesinde (1.800 olay/s) bir satışın Kafka'ya yazılmasından panonun API'sinde görünmesine kadar stok uyarısı ortanca 3,21 s, en çok 4,90 s (15 deneme); pano 1 s'de bir yenilenir. Gecikme üst sınırı aynı yükte 4,40 s ile 7,26 s arasında değişti; 7.200 olay/s'de 8,13 s ile sınır aşılıyor. Durum checkpoint'i S3'teyken stok yığını ortanca 9,22 s, yerel diskte 0,86 s. [Akış özetleri](kanit/akis/)
+- **Watermark:** Kart koşulunda (%1 geç, ≤ 30 dk) 12 dk watermark 35.929 tekil olaydan 206'sını (%0,57) ciroya almadı; %30 geç veride 6.525'ini (%18,16). 32 dk iki oranda da kaybı sıfırladı.
 - **Çökme:** Akış işi veri gelirken `kill -9` ile öldürülüp 20 s sonra aynı checkpoint'lerle başlatıldı. 7.513 Kafka onayı = 7.513 ham Delta kaydı; 7.485 tekil olayın hepsi ciroda; 39 ciro penceresi ve 466 stok Delta'dan bağımsız hesapla eşleşti. [Kayıt](kanit/kirilma-deneyi-cokme.txt)
 - **Kafka kesintisi:** Broker durdurulup başlatıldı, sağlıklı hâle dönüş 50,04 s. 6.010 onay = 6.010 ham kayıt, 5.986 tekil olayın hepsi ciroda. [Kayıt](kanit/kirilma-deneyi-kesinti-g.txt)
 - **Atomik yazma:** 2.988.181 satırlık tabloya yazarken sürücü öldürüldüğünde Delta sürüm 0'da kaldı; çıplak Parquet okunamaz oldu. [Kayıt](kanit/atomik/kesme-deneyi.txt)

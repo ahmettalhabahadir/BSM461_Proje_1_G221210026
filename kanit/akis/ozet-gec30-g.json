@@ -1,0 +1,62 @@
+{
+  "ham_olay": 36070,
+  "gecersiz_olay": 67,
+  "gecerli_kimlik_tekrari": 70,
+  "gecerli_tekil_olay": 35933,
+  "ciroda_sayilan_olay": 35933,
+  "su_an_ciroda_eksik_yuzde": 0.0,
+  "ciro_akisinin_okudugu_kayit": 36070,
+  "spark_watermark_atilan_satir": 0,
+  "watermark_nedeniyle_sayilmayan_olay": 0,
+  "watermark_kayip_yuzde": 0.0,
+  "ilerleme_okunamayan_satir": 0,
+  "ciro_akisinin_okumadigi_kayit": 0,
+  "en_dolu_bolum_bolu_ortalama": 1.0557,
+  "stok_uyari_gecikme_ust_en_cok_ms": 6421,
+  "stok_uyari_gecikme_ust_p95_ms": 3150,
+  "stok_uyari_gecikme_ust_ortanca_ms": 2013,
+  "ciro_guncelleme_gecikme_ust_en_cok_ms": 5906,
+  "stok_veri_yigini": 159,
+  "stok_sorgusu_p99_ms": 1.4817,
+  "magaza_ciro_sorgusu_p99_ms": 0.8898,
+  "uretici_onaylanan": 36070,
+  "uretici_onaylanip_okunmayan": 0,
+  "uretici_hiz_olay_s": 199.9478,
+  "watermark_atilan_operator_basina": [
+    0,
+    0
+  ],
+  "kusur_nedenleri": {
+    "bos_deger": 34,
+    "eksik_alan": 33
+  },
+  "kafka_bolum_sayilari": [
+    4364,
+    4531,
+    4492,
+    4715,
+    4760,
+    4214,
+    4723,
+    4271
+  ],
+  "saatlik_pencereler": [
+    {
+      "pencere_utc": "2026-12-09T19:00:00+00:00",
+      "kabul_edilen_olay": 35933,
+      "ciroda_sayilan": 35933
+    }
+  ],
+  "uretici": {
+    "konu": "satislar-gec30-g",
+    "uretilen": 36000,
+    "uretilen_tekrar": 70,
+    "onaylanan": 36070,
+    "basarisiz": 0,
+    "bekleyen": 0,
+    "hedef_hiz": 200,
+    "gec_orani": 0.3,
+    "gec_en_fazla_dk": 30,
+    "uretim_suresi_s": 180.047
+  }
+}

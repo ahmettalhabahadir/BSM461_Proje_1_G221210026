@@ -70,7 +70,7 @@ Akış işi üç sorgu çalıştırır:
 | `satis-ciro` | 1 s | `file:///durum/satis-checkpoint/<deney>/ciro` | watermark + tekilleştirme → 1 sa pencere, mağaza başına net ciro → `saatlik_ciro` |
 | `satis-ham` | 10 s | `s3a://islenmis/satis-checkpoint/<deney>/ham` | ham Delta (idempotent) + `siparis_id` MERGE ile olay günlüğü |
 
-Varsayılanlar: `--watermark-dakika 32`, `--tetik-s 1`, `--denetim-tetik-s 10`. Durumlu sorguların checkpoint'i S3'te olursa yığınlar 6–10 s sürer (`kanit/akis/s3-checkpoint-denemesi.txt`); bu yüzden yerel volume kullanılır.
+Varsayılanlar: `--watermark-dakika 32`, `--tetik-s 1`, `--denetim-tetik-s 10`, `--durum-deposu hdfs` (Spark varsayılanı; `rocksdb` denendi, tepe yükte fark yaratmadı). Durumlu sorguların checkpoint'i S3'te olursa yığınlar 6–10 s sürer (`kanit/akis/s3-checkpoint-denemesi.txt`); bu yüzden yerel volume kullanılır.
 
 Bir akış deneyi tek betikle yürür: konu kurulur, Spark başlar, üretici `<hız>` olay/s ile `<süre>` saniye yazar, üç sorgunun onaylanan bütün kayıtları okuması beklenir, Spark durdurulur ve `is/olcum_akis.py` özet çıkarır. `DOGRULA=1` verilirse MongoDB'deki bütün ciro pencereleri ve stoklar Delta'daki tekil olaylardan sıfırdan hesaplanıp karşılaştırılır.
 
@@ -79,6 +79,16 @@ DOGRULA=1 ./araclar/akis_kosusu.sh wm32 200 180                            # kar
 ./araclar/akis_kosusu.sh wm12g 200 180 --spark "--watermark-dakika 12"     # kısa watermark
 DOGRULA=1 ./araclar/akis_kosusu.sh tepe-g 1800 60                          # kartın tepesi
 DOGRULA=1 ./araclar/akis_kosusu.sh stres-g 7200 30                         # tepenin 4 katı
+DOGRULA=1 ./araclar/akis_kosusu.sh gec30-g 200 180 --uretici "--gec-orani 0.3"                              # %30 geç veri
+./araclar/akis_kosusu.sh gec30w12-g 200 180 --spark "--watermark-dakika 12" --uretici "--gec-orani 0.3"
+```
+
+Uçtan uca gecikme (Kafka → panonun API'si): tepe yük koşusu sürerken ayrı terminalde, Spark "Akış hazır" yazdıktan sonra `uctan_uca.py` 15 stok ve 15 ciro denemesi gönderir. Stok denemesi 100.000 adetlik satıştır, ürünü kritik listeye sokar; ciro denemesi 1 milyar TL'lik satıştır. Araç her denemenin Kafka LogAppendTime'ını ve `GET /api/pano` yanıtında göründüğü anı kaydeder. Tepe yük tekrarları: `uctan-g` (ciro düzeltmesi), `uctan2-g` (FAIR zamanlayıcıyla, sonra geri alındı), `uctan3-g` (`--durum-deposu rocksdb`, uçtan uca ölçüm). `kanit/ciktilar/uctan-uca-uctan-g.txt` ve `uctan-uca-uctan2-g.txt` geçersiz denemelerdir: ilkinde denemeler yük ve Spark bittikten sonra gönderildi; ikincisinde deneme kimlikleri (`Q…`) kusur kuralına takılıp ayıklandı ve 10^6 TL'lik ciro denemesi tepe yükteki normal ciro artışından ayırt edilemedi. Raporda yalnız `uctan3-g` ölçümü kullanıldı.
+
+```bash
+DOGRULA=1 ./araclar/akis_kosusu.sh uctan3-g 1800 90 --spark "--durum-deposu rocksdb" &
+docker compose exec -T araclar python araclar/uctan_uca.py --deney uctan3-g --bekle 5 --adet 15 --aralik 0.5 \
+    --cikti kanit/akis/uctan-uca-uctan3-g.json
 ```
 
 Özetler `kanit/akis/ozet-<deney>.json`, ölçüm satırları `kanit/akis/olcumler.csv` içindedir. Uyarı gecikmesi (üst sınır) her veri yığını için `yazıldı(yığın k) − başladı(yığın k−1)` olarak ilerleme günlüğünden hesaplanır. Watermark kaybı, ciro sorgusunun kabul ettiği tekil olay ile MongoDB'de sayılan olayın farkıdır; Spark'ın `numRowsDroppedByWatermark` sayacı da operatör başına kaydedilir.
@@ -87,6 +97,7 @@ Geç olayların gecikme dağılımı:
 
 ```bash
 docker compose exec -T spark spark-submit analiz/gecikme_dagilimi.py --deney wm12g
+docker compose exec -T spark spark-submit analiz/gecikme_dagilimi.py --deney gec30-g
 ```
 
 Pano [localhost:8050](http://localhost:8050/?deney=tepe-g) adresindedir; `kanit/pano/pano-tepe.png` tepe koşusundan sonra alındı.

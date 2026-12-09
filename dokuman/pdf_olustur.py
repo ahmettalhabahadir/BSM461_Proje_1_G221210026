@@ -56,7 +56,7 @@ def degerler():
         f"<tr><td>{i}</td><td>{doldur(m['ad'])}</td><td>{doldur(m['numara'])}</td></tr>"
         for i, m in enumerate(u["uyeler"], 1))
     katki = "\n".join(
-        f"<tr><td>{doldur(m['ad'])}<br><span style='font-size:9pt'>{doldur(m['numara'])}</span></td>"
+        f"<tr><td>{doldur(m['ad'])}<br><span>{doldur(m['numara'])}</span></td>"
         f"<td>{html.escape(m['sorumluluk'])}</td><td>{doldur(m['onay'])}</td></tr>"
         for m in u["uyeler"])
     yz = "\n".join(

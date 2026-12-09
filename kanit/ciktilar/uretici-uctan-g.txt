@@ -1,0 +1,13 @@
+→ Kafka 'satislar-uctan-g' · acks=all · idempotent=açık
+→ Kafka 'satislar-uctan-g' konusuna saniyede ~1800 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  18.000 olay gönderildi
+  36.000 olay gönderildi
+  54.000 olay gönderildi
+  72.000 olay gönderildi
+  90.000 olay gönderildi
+  108.000 olay gönderildi
+  126.000 olay gönderildi
+  144.000 olay gönderildi
+  162.000 olay gönderildi
+✓ toplam 162.000 olay
+URETIM {"konu": "satislar-uctan-g", "uretilen": 162000, "uretilen_tekrar": 336, "onaylanan": 162336, "basarisiz": 0, "bekleyen": 0, "hedef_hiz": 1800, "gec_orani": 0.01, "gec_en_fazla_dk": 30, "uretim_suresi_s": 90.05}

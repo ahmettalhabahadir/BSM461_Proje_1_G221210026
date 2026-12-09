@@ -1,0 +1,68 @@
+DENETİM: 40 ciro penceresi ve 500 ürün stoku Delta'daki tekil olaylarla birebir eşleşti.
+{
+  "ham_olay": 162366,
+  "gecersiz_olay": 294,
+  "gecerli_kimlik_tekrari": 336,
+  "gecerli_tekil_olay": 161736,
+  "ciroda_sayilan_olay": 161736,
+  "su_an_ciroda_eksik_yuzde": 0.0,
+  "ciro_akisinin_okudugu_kayit": 162366,
+  "spark_watermark_atilan_satir": 0,
+  "watermark_nedeniyle_sayilmayan_olay": 0,
+  "watermark_kayip_yuzde": 0.0,
+  "ilerleme_okunamayan_satir": 0,
+  "ciro_akisinin_okumadigi_kayit": 0,
+  "en_dolu_bolum_bolu_ortalama": 1.0734,
+  "stok_uyari_gecikme_ust_en_cok_ms": 7231,
+  "stok_uyari_gecikme_ust_p95_ms": 5694,
+  "stok_uyari_gecikme_ust_ortanca_ms": 4095,
+  "ciro_guncelleme_gecikme_ust_en_cok_ms": 6528,
+  "stok_veri_yigini": 45,
+  "stok_sorgusu_p99_ms": 1.8041,
+  "magaza_ciro_sorgusu_p99_ms": 1.0308,
+  "uretici_onaylanan": 162336,
+  "uretici_onaylanip_okunmayan": -30,
+  "uretici_hiz_olay_s": 1799.2403,
+  "watermark_atilan_operator_basina": [
+    0,
+    0
+  ],
+  "kusur_nedenleri": {
+    "bos_deger": 152,
+    "eksik_alan": 142
+  },
+  "kafka_bolum_sayilari": [
+    19356,
+    20519,
+    20108,
+    21316,
+    21785,
+    18757,
+    21691,
+    18834
+  ],
+  "saatlik_pencereler": [
+    {
+      "pencere_utc": "2026-12-09T20:00:00+00:00",
+      "kabul_edilen_olay": 633,
+      "ciroda_sayilan": 633
+    },
+    {
+      "pencere_utc": "2026-12-09T21:00:00+00:00",
+      "kabul_edilen_olay": 161103,
+      "ciroda_sayilan": 161103
+    }
+  ],
+  "uretici": {
+    "konu": "satislar-uctan3-g",
+    "uretilen": 162000,
+    "uretilen_tekrar": 336,
+    "onaylanan": 162336,
+    "basarisiz": 0,
+    "bekleyen": 0,
+    "hedef_hiz": 1800,
+    "gec_orani": 0.01,
+    "gec_en_fazla_dk": 30,
+    "uretim_suresi_s": 90.038
+  }
+}

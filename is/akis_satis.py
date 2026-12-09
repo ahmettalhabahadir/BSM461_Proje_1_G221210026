@@ -109,7 +109,7 @@ def ciro_sorgusunu_baslat(spark, a, yollar, ciro, ilerleme):
 
     def yayinla(batch, batch_id):
         belgeler = []
-        for row in batch.toLocalIterator():
+        for row in batch.collect():   # toLocalIterator bölüm başına ayrı iş açıyordu (8 bölüm → 8 iş)
             s = row.asDict()
             s["baslangic"] = datetime.fromtimestamp(s.pop("bas_epoch"), timezone.utc)
             s["bitis"] = datetime.fromtimestamp(s.pop("son_epoch"), timezone.utc)
@@ -177,6 +177,8 @@ def main():
     ap.add_argument("--watermark-dakika", type=int, default=32)
     ap.add_argument("--tetik-s", type=int, default=1, help="stok ve ciro sorgularının tetik aralığı")
     ap.add_argument("--denetim-tetik-s", type=int, default=10, help="ham Delta ve olay günlüğü yazımının tetik aralığı")
+    ap.add_argument("--durum-deposu", choices=("hdfs", "rocksdb"), default="hdfs",
+                    help="durumlu sorguların durum deposu (hdfs: Spark varsayılanı)")
     ap.add_argument("--max-ofset", type=int, default=100000)
     ap.add_argument("--test-kes-batch", type=int)
     ap.add_argument("--kanit", type=Path, default=ROOT / "kanit" / "ciktilar")
@@ -184,7 +186,15 @@ def main():
     a.konu = a.konu or f"satislar-{a.deney}"
     if min(a.watermark_dakika, a.tetik_s, a.denetim_tetik_s, a.max_ofset) < 1:
         ap.error("Watermark, tetik süresi ve en fazla ofset pozitif olmalı.")
-    spark = spark_oturumu(f"satis-akis-{a.deney}")
+    ayarlar = {}
+    if a.durum_deposu == "rocksdb":
+        # Changelog checkpoint'i: her yığında bölüm başına bütün durum dosyası yerine yalnız değişiklik günlüğü yazılır.
+        ayarlar = {
+            "spark.sql.streaming.stateStore.providerClass":
+                "org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider",
+            "spark.sql.streaming.stateStore.rocksdb.changelogCheckpointing.enabled": "true",
+        }
+    spark = spark_oturumu(f"satis-akis-{a.deney}", ayarlar)
     try:
         with baglan(a.mongo) as baglanti:
             calistir(spark, a, baglanti)

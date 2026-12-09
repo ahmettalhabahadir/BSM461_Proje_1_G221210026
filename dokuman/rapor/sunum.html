@@ -98,24 +98,16 @@ svg text { font-family: "Segoe UI", Arial, sans-serif; }
 <!-- 4 · KARAR 2: 5 SANİYE -->
 <section class="slayt">
   <div class="ust">Karar 2 · Z8 · bir bulgu</div>
-  <h1>5 saniyeyi durum deposunun yeri belirledi</h1>
-  <div class="iki genis">
-    <div><img src="../../kanit/grafikler/grafik-uyari.png" style="max-height:80mm"></div>
-    <div>
-      <ul class="kucuk">
-        <li>10 s'de bir yeniden hesaplama 5 s'yi tutamaz → <b>1 s tetikli durumlu</b> stok ve ciro sorguları.</li>
-        <li>Durum checkpoint'i S3'teyken stok yığını ortanca <b style="color:var(--vurgu)">9,22 s</b>: her yığında durum dosyası commit'i = S3'te kopyala + sil.</li>
-        <li>Yerel diskte (Docker volume) ortanca <b style="color:var(--yesil)">0,86 s</b>.</li>
-      </ul>
-      <table class="kucuk" style="font-size:12pt;margin-top:2mm">
-        <tr><th>Yük</th><th class="s">Uyarı en çok</th></tr>
-        <tr><td>1.800 olay/s (kartın tepesi)</td><td class="s" style="color:var(--yesil);font-weight:700">4,40 s</td></tr>
-        <tr><td>7.200 olay/s (4 katı)</td><td class="s" style="color:var(--vurgu);font-weight:700">8,13 s</td></tr>
-      </table>
-      <div class="kutu v kucuk">Bedeli: durum disk kaybına açık. Üretimde RocksDB + changelog'u dayanıklı depoya.</div>
-    </div>
+  <h1>5 saniye: durum deposu belirledi, tepe yükte sınırdayız</h1>
+  <img src="../../kanit/grafikler/grafik-uyari.png" style="max-height:66mm">
+  <div class="iki" style="margin-top:2mm">
+    <ul class="kucuk">
+      <li>1 s tetikli <b>durumlu</b> stok ve ciro sorguları. Durum checkpoint'i S3'te: yığın <b style="color:var(--vurgu)">9,22 s</b>, yerel diskte <b style="color:var(--yesil)">0,86 s</b>.</li>
+      <li>Tepe yükte uçtan uca (Kafka → pano API'si, 15 deneme): stok ortanca <b>3,21 s</b>, en çok <b>4,90 s</b>; pano 1 s'de bir yenileniyor.</li>
+    </ul>
+    <div class="kutu v kucuk" style="margin-top:0">Aynı yükün tekrarlarında üst sınır 4,40 s → 7,1–7,3 s: durum commit'i makinenin disk yüküne duyarlı. FAIR ve RocksDB düzeltmedi. Üretimde hızlı sorgulara ayrı yürütücü ve disk.</div>
   </div>
-  <div class="alt"><span>kanit/akis/ozet-{wm32,tepe-g,stres-g}.json · s3-checkpoint-denemesi.txt · üst sınır: yığın k yazıldı − yığın k−1 başladı</span><span>4</span></div>
+  <div class="alt"><span>kanit/akis/ozet-*.json · uctan-uca-uctan3-g.json · s3-checkpoint-denemesi.txt · araclar/uctan_uca.py</span><span>4</span></div>
 </section>
 
 <!-- 5 · KARAR 3: WATERMARK -->
@@ -126,15 +118,15 @@ svg text { font-family: "Segoe UI", Arial, sans-serif; }
     <div><img src="../../kanit/grafikler/grafik-watermark.png" style="max-height:86mm"></div>
     <div>
       <table>
-        <tr><th>Watermark</th><th class="s">Sayılan</th><th class="s">Kayıp</th></tr>
-        <tr><td>12 dk</td><td class="s">35.723</td><td class="s" style="color:var(--vurgu);font-weight:700">%0,57</td></tr>
-        <tr><td>32 dk</td><td class="s">35.929</td><td class="s" style="color:var(--yesil);font-weight:700">%0</td></tr>
+        <tr><th>Geç oranı</th><th class="s">WM 12 dk</th><th class="s">WM 32 dk</th></tr>
+        <tr><td>%1 (kart)</td><td class="s" style="color:var(--vurgu);font-weight:700">%0,57</td><td class="s" style="color:var(--yesil);font-weight:700">%0</td></tr>
+        <tr><td>%30</td><td class="s" style="color:var(--vurgu);font-weight:700">%18,16</td><td class="s" style="color:var(--yesil);font-weight:700">%0</td></tr>
       </table>
-      <p class="kucuk" style="margin-top:3mm">Aynı 36.073 kayıt, 35.929 tekil olay; 346 olay ≥ 1 dk geç, 212 olay ≥ 12 dk geç. Kart sınırı %0,1: 12 dk bunu 5 kat aşıyor.</p>
+      <p class="kucuk" style="margin-top:3mm">Ciroda sayılmayan olay; aynı hız ve süre (200 olay/s, 180 s), gecikme ≤ 30 dk. Kart sınırı %0,1. Tekilleştirme olmasaydı sayılan, gönderilenden fazla çıkardı.</p>
       <div class="kutu v kucuk">Bedeli: kesin saatlik ciro 32 dk gecikiyor ve tekilleştirme durumu 32 dk'lık olayı tutuyor (≈ 406 MB/sorgu, hesap).</div>
     </div>
   </div>
-  <div class="alt"><span>kanit/akis/ozet-wm12g.json · ozet-wm32.json · gecikme-wm12g.csv · 200 olay/s, 180 s</span><span>5</span></div>
+  <div class="alt"><span>kanit/akis/ozet-{wm12g,wm32,gec30w12-g,gec30-g}.json · gecikme-*.csv</span><span>5</span></div>
 </section>
 
 <!-- 6 · DEMO -->
@@ -151,7 +143,7 @@ uretici.py ... --konu satislar-demo-g    --satis-anahtari magaza-urun --hiz 50
 http://127.0.0.1:8050/?deney=demo-g</pre>
       <ul class="kucuk">
         <li>Aynı satış (ID 2) iki kez gönderilir: stok 8'de, ciro 1.220 TL'de kalır.</li>
-        <li>Pano yalnız MongoDB'yi okur, 10 s'de bir. Servis p99: stok <b>≤ 3,53 ms</b>, ciro <b>≤ 2,35 ms</b> (sınır 2.000 ms).</li>
+        <li>Pano yalnız MongoDB'yi okur, 1 s'de bir. Servis p99: stok <b>≤ 3,53 ms</b>, ciro <b>≤ 2,35 ms</b> (sınır 2.000 ms).</li>
         <li>Tepe koşusunda 22 ürün kritik; ürün 100'ün stoku <b>−142</b>. Üretici stoğa bakmadan satıyor, sistem bunu kritik diye işaretliyor.</li>
       </ul>
     </div>
