@@ -36,7 +36,7 @@ Bir terminalde akışı başlatın ve `Akış hazır` mesajını bekleyin. Aynı
 docker compose exec spark spark-submit is/akis_satis.py --deney demo
 ```
 
-İkinci terminalde üreticiyi çalıştırın. Pano [localhost:8050](http://localhost:8050/?deney=demo) adresinden açılır ve her saniye yeniden okur. Çalıştırma kimliği ile mağaza seçilebilir.
+İkinci terminalde üreticiyi çalıştırın. Pano [localhost:8050](http://localhost:8050/?deney=demo) adresinden açılır ve her saniye yeniden okur. Kritik stoktaki ürünleri ve son saatin mağaza cirosunu çubuk grafik ve tabloyla gösterir. Adres çubuğunda `deney` yoksa en son yazılan çalıştırmayı açar; çalıştırma kimliği ile mağaza seçilebilir. Pano yalnız üretici ve Spark işi çalışırken değişir.
 
 ```powershell
 docker compose exec -T araclar python araclar/uretici.py --grup G221210026 --sablon satis --konu satislar-demo --satis-anahtari magaza-urun --hiz 50 --sure 120

@@ -60,3 +60,11 @@ def ciro_oku(koleksiyon, deney, magaza=None):
         filtre["magaza_id"] = magaza
     return list(koleksiyon.find(filtre, {"_id": 0, "deney": 0})
                 .sort([("baslangic", DESCENDING), ("magaza_id", ASCENDING)]).limit(240))
+
+
+def deneyler_oku(koleksiyon, sinir=50):
+    """Stok yazılmış çalıştırma kimlikleri, en son güncellenen önce (pano açılışta bununla başlar)."""
+    return [{"deney": r["_id"], "son": r["son"]} for r in koleksiyon.aggregate([
+        {"$group": {"_id": "$deney", "son": {"$max": "$guncellendi"}}},
+        {"$sort": {"son": -1}}, {"$limit": sinir},
+    ])]

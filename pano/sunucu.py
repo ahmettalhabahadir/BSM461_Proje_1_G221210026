@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from pymongo.errors import PyMongoError
 
-from .depo import baglan, ciro_oku, koleksiyonlar, stok_oku
+from .depo import baglan, ciro_oku, deneyler_oku, koleksiyonlar, stok_oku
 
 
 DIZIN = Path(__file__).resolve().parent
@@ -44,6 +44,12 @@ def isleyici(stok, ciro):
             if istek.path in DOSYALAR:
                 dosya, tur = DOSYALAR[istek.path]
                 self.yanit(HTTPStatus.OK, tur, (DIZIN / dosya).read_bytes())
+                return
+            if istek.path == "/api/deneyler":
+                try:
+                    self.json_yanit(HTTPStatus.OK, {"deneyler": deneyler_oku(stok)})
+                except PyMongoError:
+                    self.json_yanit(HTTPStatus.SERVICE_UNAVAILABLE, {"hata": "MongoDB yanıt vermiyor."})
                 return
             if istek.path != "/api/pano":
                 self.json_yanit(HTTPStatus.NOT_FOUND, {"hata": "Adres bulunamadı."})

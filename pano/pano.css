@@ -23,7 +23,13 @@ button { cursor: pointer; background: #125c4d; color: #fff; font-weight: 600; bo
 :focus-visible { outline: 3px solid #286a9a; outline-offset: 2px; }
 .paneller { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 18px; }
 section { padding: 22px; background: #fff; border: 1px solid #d1e0d9; border-radius: 12px; }
-.tablo { margin-top: 17px; max-height: 570px; overflow: auto; }
+.tablo { margin-top: 14px; max-height: 300px; overflow: auto; }
+.ozet { margin-top: 12px; font-size: 14px; font-weight: 600; }
+.grafik { display: block; width: 100%; margin-top: 10px; overflow: visible; }
+.grafik text { font-size: 12px; fill: #3d6057; font-variant-numeric: tabular-nums; }
+.grafik .cubuk { fill: #1d7a64; }
+.grafik .cubuk.vurgu { fill: #c2562f; }
+.grafik .eksen { stroke: #c9d8d2; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid #e3ece7; }
 th { font-size: 13px; background: #eef6f1; position: sticky; top: 0; }

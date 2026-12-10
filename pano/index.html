@@ -15,7 +15,8 @@
         <p id="durum" aria-live="polite">Panoya bağlanılıyor</p>
       </div>
       <form id="filtre">
-        <label>Çalıştırma kimliği <input id="deney" pattern="[a-z0-9][a-z0-9-]{0,39}" required value="demo"></label>
+        <label>Çalıştırma kimliği <input id="deney" list="deneyler" pattern="[a-z0-9][a-z0-9-]{0,39}" required value="demo"></label>
+        <datalist id="deneyler"></datalist>
         <label>Mağaza <select id="magaza"><option value="">Tüm mağazalar</option></select></label>
         <button type="submit">Göster</button>
       </form>
@@ -24,6 +25,8 @@
       <section aria-labelledby="stok-baslik">
         <h2 id="stok-baslik">Kritik stok</h2>
         <p class="aciklama">Zincir genelinde eşiğin altındaki ürünler</p>
+        <p class="ozet" id="stok-ozet"></p>
+        <svg class="grafik" id="stok-grafik" role="img" aria-label="Eşiğin en çok altındaki ürünler"></svg>
         <div class="tablo">
           <table><thead><tr><th>Ürün</th><th>Stok</th><th>Eşik</th></tr></thead><tbody id="stok"></tbody></table>
         </div>
@@ -31,6 +34,8 @@
       <section aria-labelledby="ciro-baslik">
         <h2 id="ciro-baslik">Saatlik net ciro</h2>
         <p class="aciklama">Satış tutarı eksi iade tutarı, Türkiye saati</p>
+        <p class="ozet" id="ciro-ozet"></p>
+        <svg class="grafik" id="ciro-grafik" role="img" aria-label="Saatlik net ciro grafiği"></svg>
         <div class="tablo">
           <table><thead><tr><th>Saat</th><th>Mağaza</th><th>Net ciro</th></tr></thead><tbody id="ciro"></tbody></table>
         </div>
