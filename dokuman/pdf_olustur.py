@@ -1,9 +1,11 @@
 """Rapor ve sunum PDF'lerini üretir.
 
-dokuman/uyeler.json'daki üye, katkı ve YZ bilgileri ile `teslim` etiketinin commit'i
-HTML şablonlarına yerleştirilir, Microsoft Edge (ya da Chrome) başsız modda PDF'e yazdırır.
+Rapor: dokuman/uyeler.json'daki üye, katkı ve YZ bilgileri ile `teslim` etiketinin commit'i
+HTML şablonuna yerleştirilir, Microsoft Edge (ya da Chrome) başsız modda PDF'e yazdırır.
+Sunum: dokuman/sunum/sunum_olustur.js PPTX'i üretir (bir kez: cd dokuman/sunum && npm install);
+PowerPoint ile (yoksa LibreOffice ile) PDF'e aktarılır.
 
-    python dokuman/pdf_olustur.py            # dokuman/teslim/ altına iki PDF
+    python dokuman/pdf_olustur.py            # dokuman/teslim/ altına rapor PDF'i, sunum PPTX ve PDF'i
     python dokuman/pdf_olustur.py --tarayici "C:/Program Files/Google/Chrome/Application/chrome.exe"
 
 Sayfa sınırı: rapor, Ekler başlığından önce en fazla 25 sayfa olmalı; aşılırsa betik hata verir.
@@ -116,6 +118,21 @@ def uret(tarayici, sablon, hedef, deger, profil):
         gecici.unlink(missing_ok=True)
 
 
+def sunum_uret(hedef):
+    """PPTX'i üretir ve PDF'e aktarır; PDF SABIS'e, PPTX sunum için."""
+    if not (DOK / "sunum" / "node_modules").exists():
+        sys.exit("Sunum bağımlılıkları yok: cd dokuman/sunum && npm install")
+    subprocess.run(["node", str(DOK / "sunum" / "sunum_olustur.js")], cwd=KOK, check=True)
+    pptx = hedef.with_suffix(".pptx")
+    if os.name == "nt":
+        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                        str(DOK / "sunum" / "pdf_aktar.ps1"), str(pptx), str(hedef)], check=True)
+    else:
+        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(hedef.parent), str(pptx)], check=True)
+    if not hedef.exists():
+        sys.exit(f"Sunum PDF'i üretilemedi: {hedef}")
+
+
 def sayfalar(pdf):
     metin = subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-"],
                            capture_output=True, check=True).stdout.decode("utf-8")
@@ -132,8 +149,8 @@ def main():
     sunum = CIKTI / f"BSM461_Proje_1_{GRUP}_sunum.pdf"
     with tempfile.TemporaryDirectory() as profil:
         uret(tarayici, RAPOR / "rapor.html", rapor, deger, profil)
-        uret(tarayici, RAPOR / "sunum.html", sunum, deger, profil)
-    print(f"Yazıldı: {rapor.relative_to(KOK)}\nYazıldı: {sunum.relative_to(KOK)}")
+    sunum_uret(sunum)
+    print(f"Yazıldı: {rapor.relative_to(KOK)}\nYazıldı: {sunum.with_suffix('.pptx').relative_to(KOK)}\nYazıldı: {sunum.relative_to(KOK)}")
     if not shutil.which("pdftotext"):
         print("pdftotext yok; sayfa sınırı denetlenmedi.")
         return

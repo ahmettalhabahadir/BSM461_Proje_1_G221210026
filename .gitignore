@@ -44,3 +44,6 @@ dokuman/taslak_pdf.py
 # Üretilen teslim PDF'leri (python dokuman/pdf_olustur.py)
 dokuman/teslim/
 dokuman/rapor/.*-dolu.html
+
+# Sunum üreticisinin bağımlılıkları
+dokuman/sunum/node_modules/

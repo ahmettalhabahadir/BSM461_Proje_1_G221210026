@@ -1,0 +1,13 @@
+{
+  "name": "bsm461-sunum",
+  "private": true,
+  "description": "Sunum PPTX'ini üretir: node dokuman/sunum/sunum_olustur.js",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.3.0",
+    "sharp": "^0.33.5"
+  }
+}

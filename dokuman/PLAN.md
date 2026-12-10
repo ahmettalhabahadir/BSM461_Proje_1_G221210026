@@ -60,13 +60,16 @@ Kit sentetik mağaza, ürün ve sipariş kimliği üretir. Doğrudan kişisel al
 
 ## Sunum akışı
 
-1. **0–2 dk:** Doldurulmuş omurga şeması, senaryo kartı ve dört soru.
-2. **2–6 dk:** Üç karar ve ölçümü: bileşik Kafka anahtarı (2,04 → 1,05), 5 s için 1 s tetikli durumlu sorgular ve yerel durum checkpoint'i (S3'te 9,22 s, yerelde 0,86 s; tepe yükte uçtan uca uyarı ≤ 4,90 s, sınırda), watermark 32 dk (12 dk'da %1 geç veride %0,57, %30'da %18,16 kayıp).
-3. **6–8 dk:** Pano ve canlı demo: aynı satış iki kez gönderilir, stok ve ciro değişmez.
-4. **8–10 dk:** Kırılma: `kill -9` sonrası tam bir kez sonuç, 50 s'lik Kafka kesintisi, yarıda kesilen Delta/Parquet yazması.
-5. **10–12 dk:** Sorular (ek slayt: biçim ve join ölçümleri).
+Yönergenin 8.2'deki 12 dakikalık akışı; her slaytın konuşma notu PPTX'te, anlatan üye slaytta yazar.
 
-`BSM461_Proje_1_G221210026.pdf` ve `BSM461_Proje_1_G221210026_sunum.pdf` dosyaları `python dokuman/pdf_olustur.py` ile `dokuman/rapor/` kaynaklarından ve `dokuman/uyeler.json` bilgilerinden üretilir. Katkı beyanı ve YZ beyanı rapora eklenir.
+1. **0–2 dk (Ahmet):** Doldurulmuş omurga şeması (ilk slayt), senaryo kartı ve dört soru.
+2. **2–5 dk (Ahmet, Mehmet Can):** İki karar ve ölçümü: yerel durum checkpoint'i (S3'te 9,22 s, yerelde 0,86 s; tepe yükte uçtan uca uyarı ≤ 4,90 s, sınırda) ve watermark 32 dk (12 dk'da %1 geç veride %0,57, %30'da %18,16 kayıp).
+3. **5–7 dk (Mehmet Can):** Canlı gösterim: aynı satış iki kez gönderilir, stok ve ciro değişmez; pano "Canlı" şeridiyle her saniye güncellenir.
+4. **7–9 dk (Mehmet Can, Semih):** Kırılma: `kill -9` sonrası tam bir kez sonuç; 50 s'lik Kafka kesintisi ve yarıda kesilen Delta/Parquet yazması.
+5. **9–10 dk (Semih):** Analizden bulgu: ürün 1 ikinci ürünün 2,14 katı satıyor; bu yüzden Kafka anahtarı mağaza:ürün (2,04 → 1,05).
+6. **10–12 dk:** Sorular (ek slayt: biçim ve join ölçümleri).
+
+`BSM461_Proje_1_G221210026.pdf` ve `BSM461_Proje_1_G221210026_sunum.pdf` (ile sunarken kullanılan `.pptx`) dosyaları `python dokuman/pdf_olustur.py` ile `dokuman/rapor/rapor.html`, `dokuman/sunum/sunum_olustur.js` ve `dokuman/uyeler.json` bilgilerinden üretilir. Katkı beyanı ve YZ beyanı rapora eklenir.
 
 ## Ölçülen sonuçların yeri
 

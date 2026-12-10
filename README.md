@@ -99,12 +99,13 @@ Bütün ölçümler [birleşik ölçüm tablosunda](kanit/olcumler.csv) toplanm�
 
 ## Rapor ve sunum
 
-Rapor ve sunumun kaynağı `dokuman/rapor/rapor.html` ve `dokuman/rapor/sunum.html` dosyalarıdır. Üye adları, numaraları, katkıları ve onayları `dokuman/uyeler.json` dosyasına yazılır. PDF'ler Edge ya da Chrome ile üretilir; kapaktaki commit kimliği `teslim` etiketinden okunur:
+Raporun kaynağı `dokuman/rapor/rapor.html`, sunumunki `dokuman/sunum/sunum_olustur.js` (PowerPoint sunumu üretir). Üye adları, numaraları, katkıları ve onayları `dokuman/uyeler.json` dosyasına yazılır. Rapor PDF'i Edge ya da Chrome ile, sunum PDF'i PowerPoint ile (yoksa LibreOffice ile) üretilir; kapaktaki ve son slayttaki commit kimliği `teslim` etiketinden okunur:
 
 ```powershell
+cd dokuman/sunum; npm install; cd ../..   # bir kez
 python dokuman/pdf_olustur.py
 ```
 
-Çıktılar `dokuman/teslim/BSM461_Proje_1_G221210026.pdf` ve `dokuman/teslim/BSM461_Proje_1_G221210026_sunum.pdf` olarak yazılır. `pdftotext` (Poppler) kuruluysa betik raporun Eklerden önce en fazla 25 sayfa olduğunu da denetler.
+Çıktılar `dokuman/teslim/BSM461_Proje_1_G221210026.pdf`, `dokuman/teslim/BSM461_Proje_1_G221210026_sunum.pptx` (sunarken, konuşma notlarıyla) ve `dokuman/teslim/BSM461_Proje_1_G221210026_sunum.pdf` (SABIS) olarak yazılır. `pdftotext` (Poppler) kuruluysa betik raporun Eklerden önce en fazla 25 sayfa olduğunu da denetler.
 
 Son teslim **11 Aralık 2026, 23.59**. Rapor ve sunum SABIS’e, kod ve kanıtlar açık GitHub deposuna teslim edilir. Rapor kapağına üç üyenin bilgileri, senaryo kartı, depo bağlantısı ve son `teslim` commit kimliği eklenir. `teslim` etiketini temiz kurulum ve gerçek deney kanıtları doğrulandıktan sonra oluşturun.
