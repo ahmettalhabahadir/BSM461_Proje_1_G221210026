@@ -143,7 +143,7 @@ uretici.py ... --konu satislar-demo-g    --satis-anahtari magaza-urun --hiz 50
 http://127.0.0.1:8050/?deney=demo-g</pre>
       <ul class="kucuk">
         <li>Aynı satış (ID 2) iki kez gönderilir: stok 8'de, ciro 1.220 TL'de kalır.</li>
-        <li>Kritik stok ve son saatin mağaza cirosu çubuk grafikle, altında tablolar. Pano yalnız MongoDB'yi okur, 1 s'de bir. Servis p99: stok <b>≤ 3,53 ms</b>, ciro <b>≤ 2,35 ms</b> (sınır 2.000 ms).</li>
+        <li>Özet kutuları, kritik stok ve mağaza cirosu grafikleri; akış canlı mı durmuş mu şeritte yazar. Pano yalnız MongoDB'yi okur, 1 s'de bir. Servis p99: stok <b>≤ 3,53 ms</b>, ciro <b>≤ 2,35 ms</b> (sınır 2.000 ms).</li>
         <li>Tepe koşusunda 22 ürün kritik; ürün 100'ün stoku <b>−142</b>. Üretici stoğa bakmadan satıyor, sistem bunu kritik diye işaretliyor.</li>
       </ul>
     </div>

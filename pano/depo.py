@@ -62,6 +62,14 @@ def ciro_oku(koleksiyon, deney, magaza=None):
                 .sort([("baslangic", DESCENDING), ("magaza_id", ASCENDING)]).limit(240))
 
 
+def son_yazma_oku(stok, ciro, deney):
+    """Bu çalıştırmaya yapılan en son yazma; pano akışın canlı mı durmuş mu olduğunu buradan söyler."""
+    zamanlar = [b.get("guncellendi") for k in (stok, ciro)
+                for b in k.find({"deney": deney}, {"_id": 0, "guncellendi": 1}).sort([("guncellendi", DESCENDING)]).limit(1)]
+    zamanlar = [z for z in zamanlar if z is not None]
+    return max(zamanlar) if zamanlar else None
+
+
 def deneyler_oku(koleksiyon, sinir=50):
     """Stok yazılmış çalıştırma kimlikleri, en son güncellenen önce (pano açılışta bununla başlar)."""
     return [{"deney": r["_id"], "son": r["son"]} for r in koleksiyon.aggregate([

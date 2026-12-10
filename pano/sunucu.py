@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from pymongo.errors import PyMongoError
 
-from .depo import baglan, ciro_oku, deneyler_oku, koleksiyonlar, stok_oku
+from .depo import baglan, ciro_oku, deneyler_oku, koleksiyonlar, son_yazma_oku, stok_oku
 
 
 DIZIN = Path(__file__).resolve().parent
@@ -67,6 +67,8 @@ def isleyici(stok, ciro):
                     "hazir": mevcut,
                     "kritik_stok": stok_oku(stok, deney) if mevcut else [],
                     "saatlik_ciro": ciro_oku(ciro, deney, magaza) if mevcut else [],
+                    "son_yazma": son_yazma_oku(stok, ciro, deney) if mevcut else None,
+                    "simdi": datetime.now(timezone.utc),
                 })
             except ValueError as hata:
                 self.json_yanit(HTTPStatus.BAD_REQUEST, {"hata": str(hata)})

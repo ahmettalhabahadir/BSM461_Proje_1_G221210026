@@ -10,37 +10,58 @@
 <body>
   <main>
     <header>
-      <div>
-        <h1>Satış ve stok takibi</h1>
-        <p id="durum" aria-live="polite">Panoya bağlanılıyor</p>
-      </div>
-      <form id="filtre">
-        <label>Çalıştırma kimliği <input id="deney" list="deneyler" pattern="[a-z0-9][a-z0-9-]{0,39}" required value="demo"></label>
-        <datalist id="deneyler"></datalist>
-        <label>Mağaza <select id="magaza"><option value="">Tüm mağazalar</option></select></label>
-        <button type="submit">Göster</button>
-      </form>
+      <h1>Satış ve stok takibi</h1>
+      <p class="aciklama">Spark akış işinin MongoDB'ye yazdığı sonuçlar. Pano her saniye yeniden okur.</p>
     </header>
+
+    <div class="filtreler">
+      <label>Çalıştırma
+        <select id="deney"><option value="">Yükleniyor…</option></select>
+      </label>
+      <label>Mağaza
+        <select id="magaza"><option value="">Tüm mağazalar</option></select>
+      </label>
+      <div id="durum" class="durum" role="status" aria-live="polite">
+        <span class="nokta" aria-hidden="true"></span><span id="durum-metin">Panoya bağlanılıyor</span>
+      </div>
+    </div>
+    <p id="durum-not" class="durum-not" hidden></p>
+
+    <div class="kutular">
+      <div class="kutu"><span class="kutu-ad">Kritik stoktaki ürün</span><b id="k-kritik">–</b></div>
+      <div class="kutu"><span class="kutu-ad">Stoku eksiye düşen ürün</span><b id="k-eksi">–</b></div>
+      <div class="kutu"><span class="kutu-ad" id="k-ciro-ad">Son saatin net cirosu</span><b id="k-ciro">–</b></div>
+      <div class="kutu"><span class="kutu-ad" id="k-olay-ad">Son saatteki olay</span><b id="k-olay">–</b></div>
+    </div>
+
     <div class="paneller">
       <section aria-labelledby="stok-baslik">
         <h2 id="stok-baslik">Kritik stok</h2>
-        <p class="aciklama">Zincir genelinde eşiğin altındaki ürünler</p>
+        <p class="aciklama">Eşiğin altındaki ürünler; çubuk, stokun eşiğin ne kadar altında olduğunu gösterir.</p>
         <p class="ozet" id="stok-ozet"></p>
         <svg class="grafik" id="stok-grafik" role="img" aria-label="Eşiğin en çok altındaki ürünler"></svg>
-        <div class="tablo">
-          <table><thead><tr><th>Ürün</th><th>Stok</th><th>Eşik</th></tr></thead><tbody id="stok"></tbody></table>
-        </div>
+        <p class="anahtar" id="stok-anahtar" hidden><span class="kare vurgu"></span>Stoku eksiye düşmüş<span class="kare"></span>Eşiğin altında</p>
+        <details>
+          <summary>Bütün kritik ürünler (tablo)</summary>
+          <div class="tablo">
+            <table><thead><tr><th>Ürün</th><th>Stok</th><th>Eşik</th></tr></thead><tbody id="stok"></tbody></table>
+          </div>
+        </details>
       </section>
       <section aria-labelledby="ciro-baslik">
         <h2 id="ciro-baslik">Saatlik net ciro</h2>
-        <p class="aciklama">Satış tutarı eksi iade tutarı, Türkiye saati</p>
+        <p class="aciklama">Satış tutarı eksi iade tutarı, Türkiye saati.</p>
         <p class="ozet" id="ciro-ozet"></p>
         <svg class="grafik" id="ciro-grafik" role="img" aria-label="Saatlik net ciro grafiği"></svg>
-        <div class="tablo">
-          <table><thead><tr><th>Saat</th><th>Mağaza</th><th>Net ciro</th></tr></thead><tbody id="ciro"></tbody></table>
-        </div>
+        <details>
+          <summary>Bütün saatler (tablo)</summary>
+          <div class="tablo">
+            <table><thead><tr><th>Saat</th><th>Mağaza</th><th>Net ciro</th></tr></thead><tbody id="ciro"></tbody></table>
+          </div>
+        </details>
       </section>
     </div>
   </main>
+  <div id="balon" class="balon" hidden></div>
 </body>
 </html>

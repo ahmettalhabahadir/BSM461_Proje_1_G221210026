@@ -19,7 +19,7 @@ Senaryo kartı (`kanit/senaryo.txt`): ortalama 900 olay/s, tepe 2× = 1.800 olay
 | Servis ve pano | Z6, Z9 | Kritik stok sorgusu ve mağaza/saat sorgusu, MongoDB indeksleri, her sorgunun 200 tekrar p99 ölçümü, pano görüntüsü |
 | Veri kalitesi | Z10 | Eksik alan, boş değer, geçersiz veri ve tekrar sayaçları, iki grafik, KVKK değerlendirmesi |
 | Kırılma | Z11 | Aşağıdaki adaylar; çökme, Kafka kesintisi, yazma kesme, stres yükü ve S3 checkpoint'i gerçekten denendi |
-| YZ kullanım beyanı | Z12 | Codex ile planlama, Spark/Python/pano kodu ve ilk doküman taslakları. Claude Code ile teslim öncesi deneyler, ölçüm aracı düzeltmeleri, rapor grafikleri ve rapor/sunum metni. Grup, doğrulanan değişiklikleri ve kullanım kapsamını `dokuman/uyeler.json` içinde onaylar. |
+| YZ kullanım beyanı | Z12 | Codex ile planlama, Spark/Python/pano kodu ve ilk doküman taslakları. Claude Code ile teslim öncesi deneyler, ölçüm aracı düzeltmeleri, pano arayüzünün grafikleri, rapor grafikleri ve rapor/sunum metni. Grup, doğrulanan değişiklikleri ve kullanım kapsamını `dokuman/uyeler.json` içinde onaylar. |
 | Katkı beyanı | Bölüm 6 | Üç üyenin gerçekleştirdiği iş, doğrulama ve imza/onay |
 | Ekler | Bölüm 6–7 | Ortam doğrulaması, veri sözlüğü, uzun planlar ve ham deney çıktıları |
 

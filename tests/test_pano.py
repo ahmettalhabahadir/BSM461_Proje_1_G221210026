@@ -47,7 +47,8 @@ class PanoTesti(unittest.TestCase):
         ])
         ciro = BellekKoleksiyonu([
             {"deney": "demo", "magaza_id": 7, "net_kurus": 7000,
-             "baslangic": datetime(2026, 12, 3, 12, tzinfo=timezone.utc)}
+             "baslangic": datetime(2026, 12, 3, 12, tzinfo=timezone.utc),
+             "guncellendi": datetime(2026, 12, 3, 12, 6, tzinfo=timezone.utc)}
         ])
         self.handler = isleyici(stok, ciro)
 
@@ -74,6 +75,8 @@ class PanoTesti(unittest.TestCase):
                                                 "guncellendi": "2026-12-03T12:05:00+00:00"}])
         self.assertEqual(veri["saatlik_ciro"][0]["net_kurus"], 7000)
         self.assertEqual(veri["saatlik_ciro"][0]["baslangic"], "2026-12-03T12:00:00+00:00")
+        self.assertEqual(veri["son_yazma"], "2026-12-03T12:06:00+00:00")
+        self.assertIn("simdi", veri)
         self.assertEqual(self.get("/api/pano?deney=demo&magaza_id=8")[1]["saatlik_ciro"], [])
 
     def test_deneyler_en_yeni_once(self):
